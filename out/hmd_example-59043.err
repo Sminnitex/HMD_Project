@@ -1,0 +1,12 @@
+/var/spool/slurmd/job59043/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:16<00:48, 16.31s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:17<00:15,  7.56s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:21<00:05,  5.83s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:21<00:00,  3.60s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:21<00:00,  5.42s/it]
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 176, in <module>
+    main()
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 100, in main
+    nlu_json = extract_json(nlg_output)
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 1839, in extract_json
+    match = re.search(r"\{[\s\S]*\}", text)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/re.py", line 200, in search
+    return _compile(pattern, flags).search(string)
+TypeError: expected string or bytes-like object

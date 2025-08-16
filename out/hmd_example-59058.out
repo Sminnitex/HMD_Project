@@ -1,0 +1,119 @@
+
+--- Turn 1 ---
+User: Hi! How are you?
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "false",
+        "Farwell": "false"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'false', 'Farwell': 'false'}, 'history': [{'role': 'user', 'text': 'Hi! How are you?'}]}
+DM: 
+
+{
+  "action": "small_talk"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"Hi there! How can I assist you with your study needs today?"
+NLG BLEU: 0.11373546463821492, Perplexity: 20.209775924682617
+
+--- Turn 2 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 2-hour slot is available at 15:00 in the Politics department. How long would you like to reserve it for?"
+NLG BLEU: 0.035247858975832255, Perplexity: 21.198490142822266
+
+--- Turn 3 ---
+User: For 2 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. How long would you like to reserve it for?"'}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 2-hour slot is available at 15:00. Would you like to reserve a room in the Politics department?"
+NLG BLEU: 0.014238348381961592, Perplexity: 26.95684814453125
+
+--- Turn 4 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "Politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'Politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. How long would you like to reserve it for?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Would you like to reserve a room in the Politics department?"'}, {'role': 'user', 'text': 'Book it in business school.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"Ok, I've reserved a room in the Politics department at 15:00 for 2 hours. Is there anything else I can help you with?"
+NLG BLEU: 0.06197642900462529, Perplexity: 18.677648544311523
+
+--- Turn 5 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+The intent is "study_plan", and the slots are:
+```
+{
+    "course_name": "Fundamentals of AI",
+    "course_professor": "null",
+    "credits": "null"
+}
+```

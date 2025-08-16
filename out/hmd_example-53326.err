@@ -1,0 +1,24 @@
+/var/spool/slurmd/job53326/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.00it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.01it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.10it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.53it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.31it/s]
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 148, in <module>
+    main()
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 67, in main
+    ground_truth = load_csv(os.path.join(db_path, "ground_truths.csv"))
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 289, in load_csv
+    df = pd.read_csv(csv_path)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 626, in _read
+    return parser.read(nrows)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/io/parsers/readers.py", line 1923, in read
+    ) = self._engine.read(  # type: ignore[attr-defined]
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/io/parsers/c_parser_wrapper.py", line 234, in read
+    chunks = self._reader.read_low_memory(nrows)
+  File "pandas/_libs/parsers.pyx", line 838, in pandas._libs.parsers.TextReader.read_low_memory
+  File "pandas/_libs/parsers.pyx", line 905, in pandas._libs.parsers.TextReader._read_rows
+  File "pandas/_libs/parsers.pyx", line 874, in pandas._libs.parsers.TextReader._tokenize_rows
+  File "pandas/_libs/parsers.pyx", line 891, in pandas._libs.parsers.TextReader._check_tokenize_status
+  File "pandas/_libs/parsers.pyx", line 2061, in pandas._libs.parsers.raise_parser_error
+pandas.errors.ParserError: Error tokenizing data. C error: Expected 5 fields in line 25, saw 6
+

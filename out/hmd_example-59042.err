@@ -1,0 +1,5 @@
+/var/spool/slurmd/job59042/slurm_script: line 24: activate: No such file or directory
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 4, in <module>
+    from utils import load_model, generate, MODELS, TEMPLATES, PROMPTS, load_csv, handle_intent, intent_accuracy, slot_f1_score, extract_json, action_accuracy, compute_bleu, compute_perplexity, update_dialogue_state, normalize_slot_val
+ImportError: cannot import name 'extract_json' from 'utils' (/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py)

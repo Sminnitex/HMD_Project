@@ -1,0 +1,38 @@
+/var/spool/slurmd/job52920/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [21:39<1:04:59, 1299.76s/it]Loading checkpoint shards:  50%|█████     | 2/4 [43:39<43:42, 1311.50s/it]  Loading checkpoint shards:  75%|███████▌  | 3/4 [1:05:09<21:41, 1301.57s/it]Loading checkpoint shards: 100%|██████████| 4/4 [1:10:43<00:00, 919.64s/it] Loading checkpoint shards: 100%|██████████| 4/4 [1:10:43<00:00, 1060.86s/it]
+/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/nltk/translate/bleu_score.py:577: UserWarning: 
+The hypothesis contains 0 counts of 2-gram overlaps.
+Therefore the BLEU score evaluates to 0, independently of
+how many N-gram overlaps of lower order it contains.
+Consider using lower n-gram order or use SmoothingFunction()
+  warnings.warn(_msg)
+/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/nltk/translate/bleu_score.py:577: UserWarning: 
+The hypothesis contains 0 counts of 3-gram overlaps.
+Therefore the BLEU score evaluates to 0, independently of
+how many N-gram overlaps of lower order it contains.
+Consider using lower n-gram order or use SmoothingFunction()
+  warnings.warn(_msg)
+/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/nltk/translate/bleu_score.py:577: UserWarning: 
+The hypothesis contains 0 counts of 4-gram overlaps.
+Therefore the BLEU score evaluates to 0, independently of
+how many N-gram overlaps of lower order it contains.
+Consider using lower n-gram order or use SmoothingFunction()
+  warnings.warn(_msg)
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 153, in <module>
+    main()
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 102, in main
+    search_result = handle_intent(nlu_data, databases)
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 332, in handle_intent
+    search_result = search_in_df(databases[intent], slots)
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 303, in search_in_df
+    match = df[df[col].str.contains(str(slot), case=False, na=False)]
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/core/generic.py", line 6318, in __getattr__
+    return object.__getattribute__(self, name)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/core/accessor.py", line 224, in __get__
+    accessor_obj = self._accessor(obj)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/core/strings/accessor.py", line 194, in __init__
+    self._inferred_dtype = self._validate(data)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/site-packages/pandas/core/strings/accessor.py", line 248, in _validate
+    raise AttributeError("Can only use .str accessor with string values!")
+AttributeError: Can only use .str accessor with string values!. Did you mean: 'std'?

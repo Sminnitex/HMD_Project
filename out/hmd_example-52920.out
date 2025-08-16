@@ -1,0 +1,132 @@
+
+--- Turn 1 ---
+User:  - Ask a Librarian
+Can I book a room at 3 PM?
+Yes, you can book a room at 3 PM, but it depends on the availability of the room and the library's policies. Some libraries may have specific hours for room booking, while others may have more flexible hours. It's best to check with the library directly to confirm their policies and availability.
+Additionally, you can also check the library's online booking system or calendar to see if the room is available at 3 PM. Some libraries may have a self-service booking system that allows you to book a room online, while others may require you to contact
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the specific location where you'd like to borrow a book from the library?"
+NLG BLEU: 1.0518351895246305e-231, Perplexity: 17.4836368560791
+
+--- Turn 2 ---
+User: . This course is part of the AI and Machine Learning Specialization by Andrew Ng on Coursera. The specialization consists of 5 courses and is a great way to learn the basics of AI and machine learning.
+
+I've already completed the first course, "Machine Learning" and I'm excited to dive into the next course. The course Fundamentals of AI is an introduction to the field of AI, and it covers the basics of AI, including the history of AI, AI applications, and the challenges and opportunities in the field.
+
+I'm looking forward to learning more about AI and how it can be applied to real-world problems. I
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 3 ---
+User:  If so, can you please share some information about the book?
+I am an engineering student and I am interested in the field of signal processing and image processing. I have been looking for a book that provides a comprehensive overview of the subject and I came across "Signal Image and video" by David Lewis. I would like to know more about the book and whether it is a good resource for someone like me.
+
+Here are some questions I have about the book:
+
+1. What is the main focus of the book? Is it on signal processing, image processing, or both?
+2. What level of mathematical background is required to understand the book
+NLU: 
+
+Based on the input, I can identify the intent as "borrow_book" and extract the following slot values:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+
+Here's my response:
+
+The book "Signal Image and video" by David Lewis appears to be a comprehensive resource that covers both signal processing and image processing. 
+
+As for the level of mathematical background required, I couldn't find any specific information about the book's mathematical prerequisites. However, as an engineering
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 0
+NLG: 
+
+"Could you please let me know your availability for the meeting? Would you prefer a morning, afternoon, or evening time slot?"
+NLG BLEU: 8.510469113101058e-232, Perplexity: 7.712007522583008
+
+--- Turn 4 ---
+User: , and he is the one who is responsible for the education of the students. He is a man of great knowledge and wisdom, and he is well respected by the students and the community. He is also a bit of a perfectionist, and he expects a lot from his students. He is a bit strict, but he is fair and he is always willing to help his students if they need it.
+The professor is a bit of a loner, and he does not have many friends. He is a bit of a recluse, and he prefers to spend his time alone, reading and studying. He is a bit of a mystery
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Rossi",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+DM Accuracy: 0
+NLG: 
+
+Which course are you looking for information about?
+NLG BLEU: 1.0832677820940877e-231, Perplexity: 60.59652328491211
+
+--- Turn 5 ---
+User:  This course is an introduction to the study of ethics, which examines the nature of moral principles and their application to human conduct. Topics may include the nature of morality, moral reasoning, moral character, and moral obligations. We will explore the perspectives of various philosophers, including Aristotle, Kant, and Mill, as well as contemporary debates in ethics. Students will engage in critical thinking and analysis of moral issues, and will develop their own moral perspectives through written assignments and class discussions. Prerequisite: None. (Fall, Spring) [HU, WC] [Note: WC indicates that the course satisfies the Writing Component requirement.] [HU indicates that the
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Introduction to Ethics",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}

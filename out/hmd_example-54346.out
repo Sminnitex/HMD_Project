@@ -1,0 +1,14 @@
+
+--- Turn 1 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0

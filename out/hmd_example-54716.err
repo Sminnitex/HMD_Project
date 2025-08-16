@@ -1,0 +1,16 @@
+/var/spool/slurmd/job54716/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.13it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.14it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.20it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.72it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.47it/s]
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 159, in <module>
+    main()
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 129, in main
+    dm_acc = action_accuracy(dm_output, ground_truth["dm_action"][turn])
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 677, in action_accuracy
+    pred_action = json.loads(pred_action)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/home/michele.minniti/anaconda3/envs/hmd/lib/python3.10/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 4 column 37 (char 40)

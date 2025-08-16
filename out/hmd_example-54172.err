@@ -1,0 +1,5 @@
+/var/spool/slurmd/job54172/slurm_script: line 24: activate: No such file or directory
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 124
+    print(f"TROUBLESHOOT4: {ground_truth["dm_action"][turn]}")
+                                          ^^^^^^^^^
+SyntaxError: f-string: unmatched '['

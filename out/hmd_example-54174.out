@@ -1,0 +1,1840 @@
+
+--- Turn 1 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"time": "15:00", "duration": "2h", "location": "politics department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Can you please tell me the location you're looking for, so I can better assist you?"
+NLG BLEU: 1.0832677820940877e-231, Perplexity: 13.773269653320312
+
+--- Turn 2 ---
+User: For 2 hours.
+NLU: 
+
+Based on the input "For 2 hours", I would identify the intent as "room_available" and extract the following slot values:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "2",
+        "location": "null"
+    }
+}
+
+Note that the time slot is left as null since it was not provided in the input.
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Based on the input "For 2 hours", I would identify the intent as "room_available" and extract the following slot values:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "2",
+        "location": "null"
+    }
+}
+
+Note that the time slot is left as null since it was not provided in the input.
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "location"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, or to schedule a meeting with a professor. Can I help you with any of these services?
+NLG BLEU: 8.764792329201055e-232, Perplexity: 14.966275215148926
+
+--- Turn 3 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'null', 'book_authors': 'null', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Which book would you like to borrow from the library?
+NLG BLEU: 0, Perplexity: 21.40637969970703
+
+--- Turn 4 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the name of the professor teaching the course?"
+NLG BLEU: 5.019362538473707e-155, Perplexity: 20.670480728149414
+
+--- Turn 5 ---
+User: The professor is Sebastiani.
+NLU: 
+
+Here are the extracted slot values for the given intent:
+
+Input: "Can I borrow the book 'Introduction to Artificial Intelligence' by Sebastiani?"
+Answer: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Introduction to Artificial Intelligence",
+        "book_authors": "Sebastiani",
+        "availability": "null"
+    }
+}
+
+Let me know if you need any further assistance!
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here are the extracted slot values for the given intent:
+
+Input: "Can I borrow the book 'Introduction to Artificial Intelligence' by Sebastiani?"
+Answer: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Introduction to Artificial Intelligence",
+        "book_authors": "Sebastiani",
+        "availability": "null"
+    }
+}
+
+Let me know if you need any further assistance!
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 8.669612184277444e-232, Perplexity: 28.08963966369629
+
+--- Turn 6 ---
+User: 12 credits.
+NLU: 
+
+{
+  "intent": "out_of_domain_response",
+  "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: {
+  "intent": "out_of_domain_response",
+  "slots": {}
+}
+TROUBLESHOOT3: {'intent': 'out_of_domain_response', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, or to schedule a meeting with a professor.
+NLG BLEU: 9.840085157783916e-232, Perplexity: 19.77152442932129
+
+--- Turn 7 ---
+User: I have a new request: Do you have the book Signal Image and Video by David Lewis?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"book_name": "Signal Image and Video", "book_authors": "David Lewis", "availability": "BUC"}
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "availability"}
+DM Accuracy: 0
+NLG: 
+
+What are your availability constraints for the room booking? Would you like to book it for a specific date or time range?
+NLG BLEU: 2.095031763282565e-78, Perplexity: 11.419809341430664
+
+--- Turn 8 ---
+User: From BUR, please.
+NLU: 
+
+Here are the user intents and extracted slot values:
+
+**Input:** "Hi, I would like to know if the Deep Learning book is available at the central library"
+**Intent:** "borrow_book"
+**Slots:**
+```
+{
+    "book_name": "Deep Learning",
+    "book_authors": "null",
+    "availability": "Central Library"
+}
+```
+
+**Input:** "Hi, I would like to fill my study plan, I only have 6 CFU to add what courses are available from professor Riccardi?"
+**Intent:** "study_plan"
+**Slots:**
+```
+{
+    "course
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here are the user intents and extracted slot values:
+
+**Input:** "Hi, I would like to know if the Deep Learning book is available at the central library"
+**Intent:** "borrow_book"
+**Slots:**
+```
+{
+    "book_name": "Deep Learning",
+    "book_authors": "null",
+    "availability": "Central Library"
+}
+```
+
+**Input:** "Hi, I would like to fill my study plan, I only have 6 CFU to add what courses are available from professor Riccardi?"
+**Intent:** "study_plan"
+**Slots:**
+```
+{
+    "course
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "duration": "2 weeks"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 1.0309964493856291e-231, Perplexity: 28.08963966369629
+
+--- Turn 9 ---
+User: I have a new request: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "null",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"time": "16:00", "duration": "4h", "location": "law department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "null",
+        "location": "Law department"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': 'null', 'duration': 'null', 'location': 'Law department'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Can you please tell me when you would like to borrow the book? Is there a specific date or time frame in mind?"
+NLG BLEU: 4.922348962291463e-155, Perplexity: 10.008923530578613
+
+--- Turn 10 ---
+User: I need it for 3 hours.
+NLU: 
+
+Based on your input, I'll identify the intent and extract the slot values. Here's the output:
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "15:00",
+    "duration": "3",
+    "location": "null"
+  }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Based on your input, I'll identify the intent and extract the slot values. Here's the output:
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "15:00",
+    "duration": "3",
+    "location": "null"
+  }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 11 ---
+User: I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"book_name": "Clean code", "book_authors": "Robert C. Martin", "availability": "Online"}
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "availability"}
+DM Accuracy: 0
+NLG: 
+
+When would you like to borrow the book?
+NLG BLEU: 0.45622720708659226, Perplexity: 27.898202896118164
+
+--- Turn 12 ---
+User: It's available online.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'null', 'book_authors': 'null', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+TROUBLESHOOT4: {"action": "inform", "duration": "2 weeks"}
+DM Accuracy: 0
+NLG: 
+
+Which book are you looking for?
+NLG BLEU: 0, Perplexity: 81.80191802978516
+
+--- Turn 13 ---
+User: I have a new request: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"course_name": "Operating systems", "course_professor": "Passerini", "credits": 12}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Operating Systems', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+Which professor is teaching the course you're interested in?
+NLG BLEU: 1.0518351895246305e-231, Perplexity: 28.600435256958008
+
+--- Turn 14 ---
+User: Passerini teaches it.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"course_name": "Machine Learning", "course_professor": "Passerini", "credits": 12}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'Passerini', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Could you please tell me the name of the course you're interested in?
+NLG BLEU: 9.594503055152632e-232, Perplexity: 14.711709022521973
+
+--- Turn 15 ---
+User: It’s a 12-credit course.
+NLU: 
+
+Based on the input, I can identify the intent and extract the relevant slot values.
+
+Intent: study_plan
+
+Slots:
+{
+    "course_name": "null",
+    "course_professor": "null",
+    "credits": "12"
+}
+
+Please provide more information about the course, such as its name and professor, to fill in the remaining slots.
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Based on the input, I can identify the intent and extract the relevant slot values.
+
+Intent: study_plan
+
+Slots:
+{
+    "course_name": "null",
+    "course_professor": "null",
+    "credits": "12"
+}
+
+Please provide more information about the course, such as its name and professor, to fill in the remaining slots.
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 16 ---
+User: I have a new request: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"time": "10:00", "duration": "3h", "location": "art department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '10:00', 'duration': 'null', 'location': 'politics department'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me how long you'd like to reserve the room for?"
+NLG BLEU: 6.5525087774089644e-155, Perplexity: 17.8394775390625
+
+--- Turn 17 ---
+User: Just for one hour.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 18 ---
+User: I have a new request: Do you have any books by Andrew Ng?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'null', 'book_authors': 'Andrew Ng', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "book_name"}
+DM Accuracy: 0
+NLG: 
+
+Which book would you like to borrow?
+NLG BLEU: 5.795035077445241e-155, Perplexity: 47.72691345214844
+
+--- Turn 19 ---
+User: Machine Learning Yearning.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'Machine Learning Yearning', 'book_authors': 'null', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_authors"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "availability"}
+DM Accuracy: 0
+NLG: 
+
+"Who are the authors of the book you're looking for?"
+NLG BLEU: 0, Perplexity: 25.87345314025879
+
+--- Turn 20 ---
+User: Online.
+NLU: 
+
+Here is the extracted intent and slot values in JSON format:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": null,
+        "book_authors": null,
+        "availability": null
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the extracted intent and slot values in JSON format:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": null,
+        "book_authors": null,
+        "availability": null
+    }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "duration": "2 weeks"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 21 ---
+User: I have a new request: I want to add Quantum Computing to my study plan.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Quantum Computing', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+Which professor's course are you looking for?
+NLG BLEU: 0, Perplexity: 92.95915985107422
+
+--- Turn 22 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Casonato",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"course_name": "Law and AI", "course_professor": "Casonato", "credits": 6}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Casonato",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'Casonato', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Which course are you interested in getting more information about?
+NLG BLEU: 1.0244914152188952e-231, Perplexity: 31.463403701782227
+
+--- Turn 23 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "null",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+TROUBLESHOOT: {"course_name": "Artificial and biologica systems", "course_professor": "Hasson", "credits": 6}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "null",
+        "credits": "6"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'null', 'credits': '6'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Which course are you interested in getting more information about?
+NLG BLEU: 0, Perplexity: 31.463403701782227
+
+--- Turn 24 ---
+User: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"time": "15:00", "duration": "2h", "location": "politics department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the location you're referring to? Is it on campus or somewhere off-campus?"
+NLG BLEU: 1.0669733992029681e-231, Perplexity: 15.158868789672852
+
+--- Turn 25 ---
+User: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+"Which professor do you have in mind for the course?"
+NLG BLEU: 1.3483065280626046e-231, Perplexity: 57.38605499267578
+
+--- Turn 26 ---
+User: Do you have the book of Signal Image and video by David Lewis?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and video by David Lewis",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"book_name": "Computer Vision", "book_authors": "David Lewis", "availability": "BUR"}
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and video by David Lewis",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'Signal Image and video by David Lewis', 'book_authors': 'David Lewis', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "availability"}
+DM Accuracy: 0
+NLG: 
+
+Can you please tell me what time you're available to borrow the book?
+NLG BLEU: 5.554837769749797e-155, Perplexity: 26.534093856811523
+
+--- Turn 27 ---
+User: The professor is Sebastiani
+NLU: 
+
+Here is the extracted intent and slots:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Sebastiani",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the extracted intent and slots:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Sebastiani",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Can I assist you with something else?
+NLG BLEU: 8.319100378795605e-232, Perplexity: 20.369773864746094
+
+--- Turn 28 ---
+User: 12 credits.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: {
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+TROUBLESHOOT3: {'intent': 'out_of_domain_response', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Would you like me to assist you with any of these services?
+NLG BLEU: 9.641193013181824e-232, Perplexity: 17.297740936279297
+
+--- Turn 29 ---
+User: For 2 hours.
+NLU: 
+
+I understand that you want me to identify the user intent and extract the necessary slot values from the input. Based on your input, I will do so.
+
+Please provide the user input, and I will respond with the corresponding JSON object.
+
+(Note: If the intent is not recognized, I will respond with an "out_of_domain_response" and an empty slots object.)
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: I understand that you want me to identify the user intent and extract the necessary slot values from the input. Based on your input, I will do so.
+
+Please provide the user input, and I will respond with the corresponding JSON object.
+
+(Note: If the intent is not recognized, I will respond with an "out_of_domain_response" and an empty slots object.)
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "location"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Can I help you with something else?
+NLG BLEU: 9.206597977384398e-232, Perplexity: 19.169240951538086
+
+--- Turn 30 ---
+User: Book it in business school
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: {
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+TROUBLESHOOT3: {'intent': 'out_of_domain_response', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Can I help you with something else?
+NLG BLEU: 8.319100378795605e-232, Perplexity: 19.169240951538086
+
+--- Turn 31 ---
+User: There are available Data Science courses?
+NLU: 
+
+Here is the JSON output for the input "Are there available Data Science courses?":
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the JSON output for the input "Are there available Data Science courses?":
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "course_list": "retrieved"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Would you like me to assist you with any of these services?
+NLG BLEU: 9.641193013181824e-232, Perplexity: 17.297740936279297
+
+--- Turn 32 ---
+User: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "null",
+    "duration": "null",
+    "location": "Law department"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"time": "16:00", "duration": "4h", "location": "law department"}
+TROUBLESHOOT2: {
+  "intent": "room_available",
+  "slots": {
+    "time": "null",
+    "duration": "null",
+    "location": "Law department"
+  }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': 'null', 'duration': 'null', 'location': 'Law department'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me when you would like to borrow the book?
+NLG BLEU: 6.311514251575017e-155, Perplexity: 25.291484832763672
+
+--- Turn 33 ---
+User: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"book_name": "Clean code", "book_authors": "Robert C. Martin", "availability": "Online"}
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "availability"}
+DM Accuracy: 0
+NLG: 
+
+When would you like to borrow the book?
+NLG BLEU: 0.45622720708659226, Perplexity: 27.898202896118164
+
+--- Turn 34 ---
+User: It's available online
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: {
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+TROUBLESHOOT3: {'intent': 'out_of_domain_response', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "duration": "2 weeks"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 35 ---
+User: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"course_name": "Operating systems", "course_professor": "Passerini", "credits": 12}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Operating Systems', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the name of the professor for the course you're interested in?"
+NLG BLEU: 9.109159947227211e-232, Perplexity: 15.613415718078613
+
+--- Turn 36 ---
+User: Passerini teaches it.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"course_name": "Machine Learning", "course_professor": "Passerini", "credits": 12}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'Passerini', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+"Which course are you interested in getting information about?"
+NLG BLEU: 1.0518351895246305e-231, Perplexity: 56.4705924987793
+
+--- Turn 37 ---
+User: It’s a 12-credit course.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "null",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+TROUBLESHOOT: {"course_name": "Machine Learning", "course_professor": "Passerini", "credits": 12}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "null",
+        "credits": "12"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'null', 'credits': '12'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Which course are you interested in?
+NLG BLEU: 0, Perplexity: 54.000064849853516
+
+--- Turn 38 ---
+User: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"time": "10:00", "duration": "3h", "location": "art department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '10:00', 'duration': 'null', 'location': 'politics'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me how long you'd like to reserve the room for?"
+NLG BLEU: 6.5525087774089644e-155, Perplexity: 17.8394775390625
+
+--- Turn 39 ---
+User: Just for one hour.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Would you like to explore any of these options?
+NLG BLEU: 9.109159947227211e-232, Perplexity: 20.675029754638672
+
+--- Turn 40 ---
+User: Do you have any books by Andrew Ng?
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "null",
+    "book_authors": "Andrew Ng",
+    "availability": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "null",
+    "book_authors": "Andrew Ng",
+    "availability": "null"
+  }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'null', 'book_authors': 'Andrew Ng', 'availability': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "book_name"}
+DM Accuracy: 0
+NLG: 
+
+Which book would you like to borrow from the library?
+NLG BLEU: 6.373704167435469e-155, Perplexity: 21.40637969970703
+
+--- Turn 41 ---
+User: I want to check room availability at 4PM.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "16:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"time": "16:00", "duration": "4h", "location": "law department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "16:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '16:00', 'duration': 'null', 'location': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me how long you'd like to reserve the room for?"
+NLG BLEU: 7.221948193667952e-155, Perplexity: 17.8394775390625
+
+--- Turn 42 ---
+User: Can I add Quantum Computing to my study plan?
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Quantum Computing",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: No matching results found.
+TROUBLESHOOT2: {
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Quantum Computing",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Quantum Computing', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+Which professor are you interested in learning from?
+NLG BLEU: 0, Perplexity: 63.453548431396484
+
+--- Turn 43 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "null",
+    "course_professor": "Casonato",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"course_name": "Law and AI", "course_professor": "Casonato", "credits": 6}
+TROUBLESHOOT2: {
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "null",
+    "course_professor": "Casonato",
+    "credits": "null"
+  }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'null', 'course_professor': 'Casonato', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Which course are you looking for information about?
+NLG BLEU: 9.55980462367717e-232, Perplexity: 60.59652328491211
+
+--- Turn 44 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "It's worth 6 credits",
+        "course_professor": "null",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+TROUBLESHOOT: {"course_name": "Artificial and biologica systems", "course_professor": "Hasson", "credits": 6}
+TROUBLESHOOT2: {
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "It's worth 6 credits",
+        "course_professor": "null",
+        "credits": "6"
+    }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': "It's worth 6 credits", 'course_professor': 'null', 'credits': '6'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the name of the professor teaching the course?"
+NLG BLEU: 0, Perplexity: 20.670480728149414
+
+--- Turn 45 ---
+User: I need a room in the computer science department around 11.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "null",
+        "location": "Computer Science Department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"time": "11:00", "duration": "3h", "location": "art department"}
+TROUBLESHOOT2: {
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "null",
+        "location": "Computer Science Department"
+    }
+}
+TROUBLESHOOT3: {'intent': 'room_available', 'slots': {'time': '11:00', 'duration': 'null', 'location': 'Computer Science Department'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "duration"}
+DM Accuracy: 0
+NLG: 
+
+"Can you please tell me how long you would like to reserve the room for?"
+NLG BLEU: 5.541564466373977e-155, Perplexity: 19.017112731933594
+
+--- Turn 46 ---
+User: Just one hour will do.
+NLU: 
+
+Here is the solution:
+```
+def identify_intent(input_text):
+    intent = None
+    slots = {}
+    
+    if "borrow" in input_text:
+        intent = "borrow_book"
+        book_name = None
+        book_authors = None
+        availability = None
+        for word in input_text.split():
+            if word.lower() == "by":
+                book_authors = word + " " + " ".join(input_text.split()[input_text.split().index(word) + 1:])
+            elif word.lower() in ["available", "at", "in"]:
+                availability = word + " " + " ".
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the solution:
+```
+def identify_intent(input_text):
+    intent = None
+    slots = {}
+    
+    if "borrow" in input_text:
+        intent = "borrow_book"
+        book_name = None
+        book_authors = None
+        availability = None
+        for word in input_text.split():
+            if word.lower() == "by":
+                book_authors = word + " " + " ".join(input_text.split()[input_text.split().index(word) + 1:])
+            elif word.lower() in ["available", "at", "in"]:
+                availability = word + " " + " ".
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "booking": "confirmed"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 9.594503055152632e-232, Perplexity: 28.08963966369629
+
+--- Turn 47 ---
+User: Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI and Innovation",
+        "book_authors": "Elizabeth Reyes",
+        "availability": "BUM library"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+TROUBLESHOOT: {"book_name": "AI and Innovation", "book_authors": "Elizabeth Reyes", "availability": "Online"}
+TROUBLESHOOT2: {
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI and Innovation",
+        "book_authors": "Elizabeth Reyes",
+        "availability": "BUM library"
+    }
+}
+TROUBLESHOOT3: {'intent': 'borrow_book', 'slots': {'book_name': 'AI and Innovation', 'book_authors': 'Elizabeth Reyes', 'availability': 'BUM library'}}
+DM: 
+
+{
+    "action": "confirmation"
+}
+TROUBLESHOOT4: {"action": "inform", "duration": "2 weeks"}
+DM Accuracy: 0
+NLG: 
+
+"Ok, I've taken note of your request to borrow a book on Artificial Intelligence. I've also noted that you'd like to borrow it for a duration of 2 weeks. Is there anything else I can help you with?"
+NLG BLEU: 3.812533760698053e-155, Perplexity: 6.102132320404053
+
+--- Turn 48 ---
+User: I'm interested in the course Advanced Computer Vision.
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Advanced Computer Vision",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+TROUBLESHOOT: {"course_name": "Advanced Computer Vision", "course_professor": "Conci", "credits": 6}
+TROUBLESHOOT2: {
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Advanced Computer Vision",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+TROUBLESHOOT3: {'intent': 'study_plan', 'slots': {'course_name': 'Advanced Computer Vision', 'course_professor': 'null', 'credits': 'null'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "course_professor"}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me who is the professor for the course you're interested in?"
+NLG BLEU: 2.6444372049983823e-78, Perplexity: 21.666412353515625
+
+--- Turn 49 ---
+User: It’s Conci.
+NLU: 
+
+Based on the input "I want to borrow a book.", I identify the intent as "borrow_book". Here is the extracted slot values:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Based on the input "I want to borrow a book.", I identify the intent as "borrow_book". Here is the extracted slot values:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "null",
+        "availability": "null"
+    }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "request_info", "slot": "credits"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms. Can I assist you with something else?
+NLG BLEU: 6.995501686664742e-232, Perplexity: 20.369773864746094
+
+--- Turn 50 ---
+User: Just 6 credits.
+NLU: 
+
+Here is the output:
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "null",
+    "course_professor": "null",
+    "credits": "6"
+  }
+}
+NLU Accuracy: 0, Slot F1: 0
+TROUBLESHOOT: I'm sorry, but I didn’t understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+TROUBLESHOOT2: Here is the output:
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "null",
+    "course_professor": "null",
+    "credits": "6"
+  }
+}
+TROUBLESHOOT3: {'intent': 'unknown', 'slots': {}}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+TROUBLESHOOT4: {"action": "inform", "study_plan": "available"}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 1.0309964493856291e-231, Perplexity: 28.08963966369629
+
+Dialogue finished.
+
+--- Evaluation Summary ---
+NLU Intent Accuracy: 0.620
+NLU Slot F1-score: 0.480
+DM Action Accuracy: 0.000
+NLG BLEU Score: 0.018
+NLG Perplexity: 28.529

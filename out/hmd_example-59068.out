@@ -1,0 +1,13 @@
+
+--- Turn 1 ---
+User: Hi! How are you?
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "false",
+        "Farwell": "false"
+    }
+}

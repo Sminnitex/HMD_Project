@@ -1,0 +1,46 @@
+
+--- Turn 1 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': '15:00', 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+I'm happy to help you with that. Since you're looking for a room availability, I'd like to know how long you need it for. Would you like to book it for 2 hours, or is there a different duration in mind?
+NLG BLEU: 3.3149444224442495e-155, Perplexity: 9.582965850830078
+
+--- Turn 2 ---
+User: For 2 hours.
+NLU: 
+
+I understand that you want me to identify the user intent and extract the relevant slot values from the input. Here's the output for the given input:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+I'm ready to assist you! What is the input from the NLU component?

@@ -1,0 +1,1956 @@
+
+--- Turn 1 ---
+User: Hi! How are you?
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "false",
+        "Farwell": "false"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'false', 'Farwell': 'false'}, 'history': [{'role': 'system', 'text': None}, {'role': 'user', 'text': 'Hi! How are you?'}]}
+DM: 
+
+{
+    "action": "small_talk"
+}
+DM Accuracy: 1
+NLG: 
+
+Hi there! How can I assist you with your study needs today?
+NLG BLEU: 0.12026061194250894, Perplexity: 20.024234771728516
+
+--- Turn 2 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': None, 'location': None}, 'history': [{'role': 'system', 'text': None}, {'role': 'user', 'text': 'Hi! How are you?'}, {'role': 'system', 'text': '\n\nHi there! How can I assist you with your study needs today?'}, {'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+"Can you also tell me how long you'd like the room to be booked for, at 15:00 in the Politics department?"
+NLG BLEU: 0.03370530328619052, Perplexity: 38.22964859008789
+
+--- Turn 3 ---
+User: For 2 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': None}, 'history': [{'role': 'system', 'text': None}, {'role': 'user', 'text': 'Hi! How are you?'}, {'role': 'system', 'text': '\n\nHi there! How can I assist you with your study needs today?'}, {'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"Can you also tell me how long you\'d like the room to be booked for, at 15:00 in the Politics department?"'}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+DM Accuracy: 1
+NLG: 
+
+"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"
+NLG BLEU: 0.011199617145528714, Perplexity: 30.67350196838379
+
+--- Turn 4 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "Politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'Politics department'}, 'history': [{'role': 'system', 'text': None}, {'role': 'user', 'text': 'Hi! How are you?'}, {'role': 'system', 'text': '\n\nHi there! How can I assist you with your study needs today?'}, {'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"Can you also tell me how long you\'d like the room to be booked for, at 15:00 in the Politics department?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"'}, {'role': 'user', 'text': 'Book it in business school.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school.
+NLG BLEU: 0.007465208362035054, Perplexity: 31.209415435791016
+
+--- Turn 5 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': None, 'credits': None}, 'history': [{'role': 'system', 'text': None}, {'role': 'user', 'text': 'Hi! How are you?'}, {'role': 'system', 'text': '\n\nHi there! How can I assist you with your study needs today?'}, {'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"Can you also tell me how long you\'d like the room to be booked for, at 15:00 in the Politics department?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"'}, {'role': 'user', 'text': 'Book it in business school.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school."}, {'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 1
+NLG: 
+
+Sorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?
+NLG BLEU: 0.014188172247732913, Perplexity: 8.943320274353027
+
+--- Turn 6 ---
+User: The professor is Sebastiani.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "Sebastiani",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': None}, 'history': [{'role': 'system', 'text': '\n\nHi there! How can I assist you with your study needs today?'}, {'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"Can you also tell me how long you\'d like the room to be booked for, at 15:00 in the Politics department?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"'}, {'role': 'user', 'text': 'Book it in business school.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school."}, {'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "credits"
+}
+DM Accuracy: 1
+NLG: 
+
+Here is the response:
+
+How many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?
+NLG BLEU: 0.18759202316167214, Perplexity: 51.0938835144043
+
+--- Turn 7 ---
+User: 12 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "Sebastiani",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': '12'}, 'history': [{'role': 'system', 'text': '\n\n"Can you also tell me how long you\'d like the room to be booked for, at 15:00 in the Politics department?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"'}, {'role': 'user', 'text': 'Book it in business school.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school."}, {'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': "\n\nHere is the response:\n\nHow many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?"}, {'role': 'user', 'text': '12 credits.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1
+NLG: 
+
+Here is the response:
+
+"Alright, I've added the course Fundamentals of AI with Professor Sebastiani to your study plan. You've also requested 2 hours of study time. I've reserved a room in the Engineering department at 14:00. Can I help you with anything else?"
+NLG BLEU: 0.010097435863652391, Perplexity: 17.64856719970703
+
+--- Turn 8 ---
+User: I have a new request: Do you have the book Signal Image and Video by David Lewis?
+NLU: 
+
+Here is the JSON object:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Can you please specify the Politics department or would you like me to suggest an alternative location?"'}, {'role': 'user', 'text': 'Book it in business school.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school."}, {'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': "\n\nHere is the response:\n\nHow many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?"}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Alright, I\'ve added the course Fundamentals of AI with Professor Sebastiani to your study plan. You\'ve also requested 2 hours of study time. I\'ve reserved a room in the Engineering department at 14:00. Can I help you with anything else?"'}, {'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books.
+NLG BLEU: 0.01654081768851188, Perplexity: 25.017667770385742
+
+--- Turn 9 ---
+User: From BUR, please.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': None}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not booking a room in the Business school."}, {'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': "\n\nHere is the response:\n\nHow many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?"}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Alright, I\'ve added the course Fundamentals of AI with Professor Sebastiani to your study plan. You\'ve also requested 2 hours of study time. I\'ve reserved a room in the Engineering department at 14:00. Can I help you with anything else?"'}, {'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': 'From BUR, please.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 0
+NLG: 
+
+Here is the response:
+
+"Sorry, I'm a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book 'Signal Image and Video' by David Lewis, from BUR or somewhere else?"
+NLG BLEU: 0.02538947853485224, Perplexity: 37.19297409057617
+
+--- Turn 10 ---
+User: I have a new request: Is a room in Law department available tomorrow morning?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "tomorrow morning",
+        "duration": null,
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, I'm a bit confused about your request. You wanted to add the course Fundamentals of AI to your study plan, but I'm not sure what specific professor you would like to take it with. Could you please tell me the professor you're interested in?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': "\n\nHere is the response:\n\nHow many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?"}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Alright, I\'ve added the course Fundamentals of AI with Professor Sebastiani to your study plan. You\'ve also requested 2 hours of study time. I\'ve reserved a room in the Engineering department at 14:00. Can I help you with anything else?"'}, {'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': 'From BUR, please.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I\'m a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book \'Signal Image and Video\' by David Lewis, from BUR or somewhere else?"'}, {'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 0
+NLG: 
+
+I'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?
+NLG BLEU: 0.03282877316484543, Perplexity: 9.103816986083984
+
+--- Turn 11 ---
+User: I need it for 3 hours.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "BUR"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nHere is the response:\n\nHow many credits is the Fundamentals of AI course you're interested in taking with Professor Sebastiani?"}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Alright, I\'ve added the course Fundamentals of AI with Professor Sebastiani to your study plan. You\'ve also requested 2 hours of study time. I\'ve reserved a room in the Engineering department at 14:00. Can I help you with anything else?"'}, {'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': 'From BUR, please.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I\'m a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book \'Signal Image and Video\' by David Lewis, from BUR or somewhere else?"'}, {'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nI'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?"}, {'role': 'user', 'text': 'I need it for 3 hours.'}]}
+DM: 
+
+The intent is "out_of_domain_response" since the user's request is not in the competence of the bot. 
+
+The action is:
+{
+  "action": "out_of_domain_response"
+}
+Error decoding JSON: Expecting value: line 3 column 1 (char 2)
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 12 ---
+User: I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\nHere is the response:\n\n"Alright, I\'ve added the course Fundamentals of AI with Professor Sebastiani to your study plan. You\'ve also requested 2 hours of study time. I\'ve reserved a room in the Engineering department at 14:00. Can I help you with anything else?"'}, {'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': 'From BUR, please.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I\'m a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book \'Signal Image and Video\' by David Lewis, from BUR or somewhere else?"'}, {'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nI'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?"}, {'role': 'user', 'text': 'I need it for 3 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books.
+NLG BLEU: 0.01654081768851188, Perplexity: 25.017667770385742
+
+--- Turn 13 ---
+User: It's available online.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "BUR"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': 'From BUR, please.'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I\'m a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book \'Signal Image and Video\' by David Lewis, from BUR or somewhere else?"'}, {'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nI'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?"}, {'role': 'user', 'text': 'I need it for 3 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': "It's available online."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 14 ---
+User: Thank you for your help, bye!
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "false",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I\'m a university book borrowing bot, I can help you with borrowing a book from the library. Could you please tell me where you would like to borrow the book \'Signal Image and Video\' by David Lewis, from BUR or somewhere else?"'}, {'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nI'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?"}, {'role': 'user', 'text': 'I need it for 3 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': "It's available online."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you for your help, bye!'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 15 ---
+User: Thank you so much
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nI'm a bit confused about your request. You're asking about the availability of a room in the Law department tomorrow morning, but I'm not sure what specific time you're looking for. Could you please provide me with a more specific time or time range?"}, {'role': 'user', 'text': 'I need it for 3 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': "It's available online."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you so much'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 16 ---
+User: I have a new request: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': "It's available online."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you so much'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 17 ---
+User: Passerini teaches it.
+NLU: 
+
+Here is the extracted output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms, but not with searching for specific books."}, {'role': 'user', 'text': "It's available online."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you so much'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 18 ---
+User: It’s a 12-credit course.
+NLU: 
+
+Here is the output in JSON format:
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+
+The intent is out_of_domain_response because the user's input is not related to the university's services (study plan, borrowing a book, or room availability).
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you so much'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 19 ---
+User: I have a new request: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': None, 'location': 'politics department'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Thank you so much'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+Here is the response:
+
+"Ahmed, I see you're looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"
+NLG BLEU: 0.03111196233996958, Perplexity: 16.9304256439209
+
+--- Turn 20 ---
+User: Just for one hour.
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "1",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Ahmed, I see you\'re looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"'}, {'role': 'user', 'text': 'Just for one hour.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 21 ---
+User: I have a new request: Do you have any books by Andrew Ng?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Ahmed, I see you\'re looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"'}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 22 ---
+User: Machine Learning Yearning.
+NLU: 
+
+Here is the extracted output in JSON format:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Machine Learning",
+        "course_professor": "Passerini",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Ahmed, I see you\'re looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"'}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Machine Learning Yearning.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 23 ---
+User: Online.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Ahmed, I see you\'re looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"'}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Online.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 24 ---
+User: I have a new request: I want to add Quantum Computing to my study plan.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\nHere is the response:\n\n"Ahmed, I see you\'re looking for a room at 10:00 in the Politics department. Can you please tell me how many hours you need the room for?"'}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Online.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0, Perplexity: 28.08963966369629
+
+--- Turn 25 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Online.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 26 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Online.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 27 ---
+User: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Online.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 28 ---
+User: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I book a room at 3 PM?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 29 ---
+User: Do you have the book of Signal Image and video by David Lewis?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+
+Note that the user's original request was "Do you have the book of Signal Image and video by David Lewis?" which is not a valid request for the bot's capabilities, so it is classified as an out-of-domain response.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I book a room at 3 PM?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.019203091163633095, Perplexity: 28.08963966369629
+
+--- Turn 30 ---
+User: The professor is Sebastiani
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "Sebastiani",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I book a room at 3 PM?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'The professor is Sebastiani'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 31 ---
+User: 12 credits.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Sebastiani",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I book a room at 3 PM?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': '12 credits.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 32 ---
+User: For 2 hours.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 33 ---
+User: Book it in business school
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Book it in business school'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 34 ---
+User: There are available Data Science courses?
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Book it in business school'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'There are available Data Science courses?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 35 ---
+User: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Book it in business school'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'There are available Data Science courses?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 36 ---
+User: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+Here is the output in JSON format:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Book it in business school'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'There are available Data Science courses?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.019203091163633095, Perplexity: 28.08963966369629
+
+--- Turn 37 ---
+User: It's available online
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Robert C. Martin",
+        "availability": "online"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Book it in business school'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'There are available Data Science courses?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's available online"}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 38 ---
+User: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'online'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'There are available Data Science courses?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's available online"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 39 ---
+User: Passerini teaches it.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's available online"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 40 ---
+User: It’s a 12-credit course.
+NLU: 
+
+Here is the extracted intent and slots:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Passerini",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's available online"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 41 ---
+User: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's available online"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 42 ---
+User: Just for one hour.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just for one hour.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 43 ---
+User: Do you have any books by Andrew Ng?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 44 ---
+User: I want to check room availability at 4PM.
+NLU: 
+
+Here is the extracted output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "16:00",
+        "duration": "1",
+        "location": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s a 12-credit course.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to check room availability at 4PM.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 45 ---
+User: Can I add Quantum Computing to my study plan?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "null",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to check room availability at 4PM.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0, Perplexity: 28.08963966369629
+
+--- Turn 46 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just for one hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to check room availability at 4PM.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 47 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to check room availability at 4PM.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 48 ---
+User: I need a room in the computer science department around 11.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "null",
+        "location": "Computer Science"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '11:00', 'duration': None, 'location': 'Computer Science'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to check room availability at 4PM.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room in the computer science department around 11.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+Here's the response:
+
+"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"
+NLG BLEU: 0.03727007317885059, Perplexity: 20.17796516418457
+
+--- Turn 49 ---
+User: Just one hour will do.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "1",
+        "location": "Computer Science"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '11:00', 'duration': '1', 'location': 'Computer Science'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room in the computer science department around 11.'}, {'role': 'system', 'text': '\n\nHere\'s the response:\n\n"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just one hour will do.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 50 ---
+User: Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?
+NLU: 
+
+Here is the output in JSON format:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI and Innovation",
+        "book_authors": "Elizabeth Reyes",
+        "availability": "BUM library"
+    }
+}
+
+Note that the input intent is "room_available" initially, but the user's subsequent messages are not related to room availability, so the intent is changed to "borrow_book" and the slots are extracted accordingly.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room in the computer science department around 11.'}, {'role': 'system', 'text': '\n\nHere\'s the response:\n\n"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just one hour will do.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.021251713793149763, Perplexity: 28.08963966369629
+
+--- Turn 51 ---
+User: I'm interested in the course Advanced Computer Vision.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Advanced Computer Vision",
+        "course_professor": "Casonato",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "It's worth 6 credits."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room in the computer science department around 11.'}, {'role': 'system', 'text': '\n\nHere\'s the response:\n\n"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just one hour will do.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 52 ---
+User: It’s Conci.
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'out_of_domain_response', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room in the computer science department around 11.'}, {'role': 'system', 'text': '\n\nHere\'s the response:\n\n"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just one hour will do.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s Conci.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.007469938459592591, Perplexity: 28.08963966369629
+
+--- Turn 53 ---
+User: Just 6 credits.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\nHere\'s the response:\n\n"A 3-hour slot is available at 11:00 in the art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just one hour will do.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s Conci.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just 6 credits.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 54 ---
+User: I want to borrow a book for my AI class.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI and Innovation",
+        "book_authors": "Elizabeth Reyes",
+        "availability": "BUM library"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'AI and Innovation', 'book_authors': 'Elizabeth Reyes', 'availability': 'BUM library'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s Conci.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just 6 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow a book for my AI class.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.012150426815698176, Perplexity: 28.08963966369629
+
+--- Turn 55 ---
+User: I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.
+NLU: 
+
+Here is the extracted output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "Giorgini",
+        "credits": "6"
+    }
+}
+
+Note: The DST is not relevant for this input, as the user's intent is to add a course to their study plan, not to borrow a book.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s Conci.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just 6 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow a book for my AI class.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.019203091163633095, Perplexity: 28.08963966369629
+
+--- Turn 56 ---
+User: I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": 1,
+        "location": "engineering"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '14:00', 'duration': 1, 'location': 'engineering'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It’s Conci.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just 6 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow a book for my AI class.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 57 ---
+User: I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Deep Learning",
+        "book_authors": "Ricci",
+        "availability": "BUC"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Deep Learning', 'book_authors': 'Ricci', 'availability': 'BUC'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Just 6 credits.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow a book for my AI class.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 31.844200134277344
+
+--- Turn 58 ---
+User: I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early.
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Human Computer Interactions",
+        "course_professor": "Varni",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow a book for my AI class.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 31.844200134277344
+
+--- Turn 59 ---
+User: Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "1",
+        "location": "law department"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 31.844200134277344
+
+--- Turn 60 ---
+User: I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Programming 2",
+        "course_professor": "Vella",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}]}
+DM: 
+
+The intent is out_of_domain_response.
+Error decoding JSON: Expecting value: line 3 column 1 (char 2)
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.019203091163633095, Perplexity: 31.844200134277344
+
+--- Turn 61 ---
+User: I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week.
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Natural Language Processing",
+        "book_authors": "Nathan Hunt",
+        "availability": "online"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 31.844200134277344
+
+--- Turn 62 ---
+User: I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.
+NLU: 
+
+Based on the input, the intent is "room_available" and the extracted slot values are:
+
+* time: "09:00"
+* duration: "1"
+* location: "Business School"
+
+Here is the JSON output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "1",
+        "location": "Business School"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 63 ---
+User: I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Law and AI",
+        "course_professor": "Casonato",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Law and AI', 'course_professor': 'Casonato', 'credits': '6'}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.019203091163633095, Perplexity: 28.08963966369629
+
+--- Turn 64 ---
+User: I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.
+NLU: 
+
+Here is the extracted intent and slots:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Computer Vision",
+        "book_authors": "David Lewis",
+        "availability": "BUR"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 65 ---
+User: I already asked for a room at 2 PM! Why is it not booked yet?
+NLU: 
+
+The intent is "room_available" and the extracted slots are:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": "1",
+        "location": "business school"
+    }
+}
+
+Note: The user previously asked for a room at 2 PM, but it's not booked yet, so the time slot is updated to 9 AM.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}, {'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 66 ---
+User: uhhh I need like a small quiet space for... 90 mins maybe?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "1",
+        "location": "Business School"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request in not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}]}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 67 ---
+User: Whatever’s free in the humanities block pls
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "1",
+        "location": "humanities block"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 68 ---
+User: Do u have LLM diaglougs book thing... by Sarah something?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "LLM dialogues book thing",
+        "book_authors": "Sarah something",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'LLM dialogues book thing', 'book_authors': 'Sarah something', 'availability': None}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1
+NLG: 
+
+Here is the response:
+
+"Sorry, I didn't quite catch the availability of the book 'LLM dialogues book thing' by Sarah something. Could you please confirm if it's available at the BUR library or any other location?"
+NLG BLEU: 0.010511126055419779, Perplexity: 31.18316078186035
+
+--- Turn 69 ---
+User: I'm not sure, maybe online?
+NLU: 
+
+Here is the extracted intent and slot values:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "LLM dialogues book thing",
+        "book_authors": "Sarah something",
+        "availability": "online"
+    }
+}
+
+Note that the user is unsure about the availability of the book, so I've set it to "online" as a possibility.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I didn\'t quite catch the availability of the book \'LLM dialogues book thing\' by Sarah something. Could you please confirm if it\'s available at the BUR library or any other location?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 70 ---
+User: Pls add NLP course with Hunt, 6 credits, urgent!!
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "NLP",
+        "course_professor": "Hunt",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I didn\'t quite catch the availability of the book \'LLM dialogues book thing\' by Sarah something. Could you please confirm if it\'s available at the BUR library or any other location?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01056408827964823, Perplexity: 28.08963966369629
+
+--- Turn 71 ---
+User: hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think
+NLU: 
+
+Here is the extracted JSON object:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI book",
+        "book_authors": "Elizabeth R.",
+        "availability": "BUC"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I didn\'t quite catch the availability of the book \'LLM dialogues book thing\' by Sarah something. Could you please confirm if it\'s available at the BUR library or any other location?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.020304796765655064, Perplexity: 28.08963966369629
+
+--- Turn 72 ---
+User: Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?
+NLU: 
+
+Here is the extracted intent and slots:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "DeepLearning",
+        "book_authors": "Kevin",
+        "availability": "null"
+    }
+}
+
+Note that the book authors is set to "Kevin" because the user mentioned "prof Kevin something" and we prioritize the user's current message.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}, {'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I didn\'t quite catch the availability of the book \'LLM dialogues book thing\' by Sarah something. Could you please confirm if it\'s available at the BUR library or any other location?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.00888330396477998, Perplexity: 28.08963966369629
+
+--- Turn 73 ---
+User: It should be 6, right?
+NLU: 
+
+Here is the output in JSON format:
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "LLM dialogues book thing",
+    "book_authors": "Sarah something",
+    "availability": "online"
+  }
+}
+
+Note: The DST is not used in this case as the user's intent is already clear from the text.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': '\n\nHere is the response:\n\n"Sorry, I didn\'t quite catch the availability of the book \'LLM dialogues book thing\' by Sarah something. Could you please confirm if it\'s available at the BUR library or any other location?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It should be 6, right?'}]}
+DM: 
+
+The intent is out_of_domain_response, so the action is:
+{
+  "action": "out_of_domain_response"
+}
+Error decoding JSON: Expecting value: line 3 column 1 (char 2)
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 74 ---
+User: I need a room 4 my group work tmrw morning politics block
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "null",
+        "location": "politics block"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It should be 6, right?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room 4 my group work tmrw morning politics block'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.009830991885024185, Perplexity: 28.08963966369629
+
+--- Turn 75 ---
+User: Actually, I want it in the engineering department at 15:00
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "engineering department"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': [{'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'It should be 6, right?'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'I need a room 4 my group work tmrw morning politics block'}, {'role': 'system', 'text': "\n\nSorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms."}, {'role': 'user', 'text': 'Actually, I want it in the engineering department at 15:00'}]}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0
+NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a bot assistant for university, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.020304796765655064, Perplexity: 28.08963966369629
+
+Dialogue finished.
+
+--- Evaluation Summary ---
+NLU Intent Accuracy: 0.213
+NLU Slot F1-score: 0.164
+DM Action Accuracy: 0.120
+NLG BLEU Score: 0.016
+NLG Perplexity: 27.929

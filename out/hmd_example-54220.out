@@ -1,0 +1,46 @@
+
+--- Turn 1 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+It seems like you're looking for a specific time slot at 15:00. Can you please tell me how long you would like to book the room for?
+NLG BLEU: 1.8869779601727955e-78, Perplexity: 10.983488082885742
+
+--- Turn 2 ---
+User: For 2 hours.
+NLU: 
+
+Based on the input "For 2 hours", I identify the intent as "room_available". 
+
+Here are the extracted slot values:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+I'm ready to assist you. Please provide the output of the NLU component, and I'll generate the next best action.

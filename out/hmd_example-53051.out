@@ -1,0 +1,133 @@
+
+--- Turn 1 ---
+User:  - Yes, you can book a room at 3 PM. However, please note that check-in time is at 2 PM and check-out time is at 12 PM. If you need to check-in earlier, you can contact us in advance to see if we can accommodate your request. If you need to check-in later, you can contact us to see if we can extend your check-out time.
+Can I book a room for a specific date? - Yes, you can book a room for a specific date. Please note that we require a minimum of 24 hours' notice for all bookings. If you need to book a
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+DM Accuracy: 0
+NLG: 
+
+"Could you please tell me the specific location where you'd like to borrow a book from the library?"
+NLG BLEU: 1.0518351895246305e-231, Perplexity: 17.401609420776367
+
+--- Turn 2 ---
+User: . Can you please tell me more about the course and how it will help me in my career?
+
+The Fundamentals of AI course is designed to provide a comprehensive introduction to the field of Artificial Intelligence (AI). The course covers the basics of AI, including machine learning, deep learning, and natural language processing. It also explores the applications of AI in various industries, such as healthcare, finance, and education.
+
+By taking this course, you will gain a solid understanding of the concepts and techniques used in AI, and you will be able to apply this knowledge to real-world problems. You will also learn about the latest developments and trends in the
+NLU: 
+
+Here is the extracted intent and slots in JSON format:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "The Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+
+Note that the course_professor and credits slots are left as null since they were not mentioned in the input text.
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+I have understood your intent. Here's the output:
+
+{
+    "action": "request_info"
+}
+DM Accuracy: 0
+NLG: 
+
+What is the specific topic or subject of the book you're looking for?
+NLG BLEU: 5.019362538473707e-155, Perplexity: 18.253440856933594
+
+--- Turn 3 ---
+User:  I am looking for the book and I am unable to find it. I am willing to buy it from you if you have it.
+I am not the owner of the book, but I can help you find it. The book "Signal, Image and Video Processing" by David Lewis is a well-known textbook in the field of signal processing and image/video processing. It is widely used in many universities and research institutions.
+
+You can try the following options to find the book:
+
+1. Check online bookstores: You can try searching for the book on online bookstores such as Amazon, Barnes & Noble, or Google Books.
+2. Check
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 0
+NLG: 
+
+What is the preferred time and date you would like to borrow the book?
+NLG BLEU: 3.1770419500663857e-78, Perplexity: 47.656986236572266
+
+--- Turn 4 ---
+User: , a renowned expert in the field of artificial intelligence. He is a tall, slender man with a kind face and a warm smile. He has a gentle manner and is always willing to help his students, but he is also a demanding teacher who expects a lot from his students.
+The professor's office is a cozy room with a large desk in the center. The walls are lined with books and there are several computers and machines scattered around the room. The professor sits in his chair, looking at the students with a serious expression.
+"Welcome, students," he says. "I am Professor Sebastiani, and I am glad you are here
+NLU: 
+
+{
+    "intent": "out_of_domain_response",
+    "slots": {}
+}
+NLU Accuracy: 0, Slot F1: 0
+DM: 
+
+I understand now! Thank you for the clarification.
+
+Here's the output based on the NLU component:
+
+{
+    "intent": "borrow_book",
+    "slots": {}
+}
+
+What would you like to do next?
+DM Accuracy: 0
+NLG: 
+
+I'd be happy to help you with that. Could you please tell me the title of the book you'd like to borrow?
+NLG BLEU: 8.412065649527267e-232, Perplexity: 5.764186382293701
+
+--- Turn 5 ---
+User:  This course is an introduction to the study of social justice and human rights. It explores the concepts of social justice and human rights, their historical development, and their relevance to contemporary social issues. The course examines the principles and mechanisms of human rights, including the Universal Declaration of Human Rights and the role of international organizations in promoting and protecting human rights. It also analyzes the relationship between human rights and social justice, including issues such as poverty, inequality, and discrimination. Students will engage with case studies and real-world examples to critically evaluate the concept of social justice and human rights and their impact on individuals and societies. (Prerequisites: None) (
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Introduction to the study of social justice and human rights",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}

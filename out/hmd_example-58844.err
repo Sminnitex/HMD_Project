@@ -1,0 +1,10 @@
+/var/spool/slurmd/job58844/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.05it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.06it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.08it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.57it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.34it/s]
+Traceback (most recent call last):
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 174, in <module>
+    main()
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/pipeline.py", line 128, in main
+    update_dialogue_state(dst, nlu_data, user_text, nlg_output)
+  File "/home/michele.minniti/hmd_marzola_resources/cluster_scripts/utils.py", line 1000, in update_dialogue_state
+    state["history"].append({"role": "system", "text": system_text})
+AttributeError: 'dict' object has no attribute 'append'

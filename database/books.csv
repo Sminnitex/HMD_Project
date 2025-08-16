@@ -1,0 +1,37 @@
+book_name,book_authors,availability,duration
+Machine Learning,Bradley Abbott,BUC,3
+Fundamentals of Artificial Intelligence,Lisa Clark,BUM,2
+Law and AI,Gregory Myers,BUP,1
+Computer Vision,David Lewis,BUR,3
+Natural Language Processing,Nathan Hunt,Online,2
+Web Programming,Kimberly Aguilar,Online,2
+LLM and Dialogues,Sarah Arellano,BUC,3
+Deep Learning,Kevin Lawrence,BUM,1
+Machine Learning,April Santana,BUP,1
+GPU Computing,Beverly Hebert,BUR,3
+Autonomous Agents,Donna Cobb,BUC,2
+English B2,Carrie Francis,BUM,1
+Italian B1,Erin Zimmerman,BUP,2
+Data Structures,Richard Smith,BUR,1
+Quantum Computing,Alicia Martinez,BUC,3
+Business Basics,Elizabeth Reyes,BUC,1
+AI and Innovation,Elizabeth Reyes,Online,1
+Advanced Computer Vision,Bradley Abbott,Online,3
+History of AI,John Osborne,BUR,3
+Human Computer Interactions,Diana Webb,BUM,3
+Signal Image and Video,David Lewis,BUC,2
+Cognitive Robotics,Kevin Lawrence,BUP,3
+Natural Interfaces,Kimberly Aguilar,BUM,1
+AI Ethics and Society,Gregory Myers,Online,3
+Advanced Programming,Donna Cobb,BUR,2
+Computer Graphics,Alicia Martinez,BUC,1
+Innovation Management,Elizabeth Reyes,BUM,1
+AI for Legal Applications,Gregory Myers,BUP,1
+Visual Perception Systems,Bradley Abbott,BUC,2
+Basics of Psychology,Lisa Clark,BUR,1
+English C1,Carrie Francis,Online,2
+Italian B2,Erin Zimmerman,BUM,3
+Programming 1,Richard Smith,BUC,3
+Programming 2,Richard Smith,BUM,1
+Trends in Computer Vision,David Lewis,Online,3
+Clean code,Robert C. Martin,Online,2

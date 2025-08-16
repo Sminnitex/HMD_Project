@@ -1,0 +1,2 @@
+/var/spool/slurmd/job58985/slurm_script: line 24: activate: No such file or directory
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:36<01:50, 36.80s/it]Loading checkpoint shards:  50%|█████     | 2/4 [01:17<01:18, 39.31s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [01:56<00:39, 39.04s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:06<00:00, 27.71s/it]Loading checkpoint shards: 100%|██████████| 4/4 [02:06<00:00, 31.73s/it]

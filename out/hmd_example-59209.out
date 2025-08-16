@@ -1,0 +1,2130 @@
+
+--- Turn 1 ---
+User: Hi! How are you?
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "false",
+        "Farwell": "false"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'false', 'Farwell': 'false'}, 'history': [{'role': 'user', 'text': 'Hi! How are you?'}]}
+DM: 
+
+{
+    "action": "small_talk"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"Hi there! How can I assist you with your study needs today?"
+NLG: "Hi there! How can I assist you with your study needs today?"
+NLG BLEU: 0.11373546463821492, Perplexity: 20.610137939453125
+
+--- Turn 2 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it?"
+NLG: "A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it?"
+NLG BLEU: 0.017762226812384152, Perplexity: 17.996030807495117
+
+--- Turn 3 ---
+User: For 2 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it?"'}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"A 2-hour slot is available at 15:00. Would you like it in the Politics department?"
+NLG: "A 2-hour slot is available at 15:00. Would you like it in the Politics department?"
+NLG BLEU: 0.016591439325163958, Perplexity: 40.0594596862793
+
+--- Turn 4 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "Politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'Politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Would you like it in the Politics department?"'}, {'role': 'user', 'text': 'Book it in business school.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"I've confirmed a 2-hour slot at 15:00 in the Politics department. Is that all set for you?"
+NLG: "I've confirmed a 2-hour slot at 15:00 in the Politics department. Is that all set for you?"
+NLG BLEU: 0.019657135266881825, Perplexity: 36.93416976928711
+
+--- Turn 5 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+The intent is "study_plan" and the slots are:
+- course_name: Fundamentals of AI
+- course_professor: null
+- credits: null
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+I can't provide a response to this input as it is not a valid input. The input should be a dictionary with 'intent' and'slots' keys. The 'intent' value should be a string representing the intent of the user's request, and the'slots' value should be a dictionary representing the user's inputted values for the slots.
+DM Accuracy: 0.0
+NOISY NLG: 
+
+I apologize for the mistake. Since the input is not a valid dictionary, I will not be able to generate a response. However, I can try to provide a polite and clear response based on the context provided:
+
+"I'm sorry, but I didn't understand your request. This chatbot can handle operations about: operations on the study plan, library book catalogue consultation, and room finding in departments. Try asking something like 'Can I borrow a book?' or 'What rooms are available in the Engineering department?' I'll do my best to assist you."
+NLG: I apologize for the mistake. Since the input is not a valid dictionary, I will not be able to generate a response. However, I can try to provide a polite and clear response based on the context provided:
+
+"I'm sorry, but I didn't understand your request. This chatbot can handle operations about: operations on the study plan, library book catalogue consultation, and room finding in departments. Try asking something like 'Can I borrow a book?' or 'What rooms are available in the Engineering department?' I'll do my best to assist you."
+NLG BLEU: 0.004812969920635683, Perplexity: 11.170782089233398
+
+--- Turn 6 ---
+User: The professor is Sebastiani.
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "null",
+    "course_professor": "Sebastiani",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'null', 'course_professor': 'Sebastiani', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'The professor is Sebastiani.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Which course would you like to add to your study plan with professor Sebastiani?
+NLG: Which course would you like to add to your study plan with professor Sebastiani?
+NLG BLEU: 0.01758542189440898, Perplexity: 55.03678512573242
+
+--- Turn 7 ---
+User: 12 credits.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "Sebastiani",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'null', 'course_professor': 'Sebastiani', 'credits': '12'}, 'history': [{'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': '\n\nWhich course would you like to add to your study plan with professor Sebastiani?'}, {'role': 'user', 'text': '12 credits.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Which course would you like to add to your study plan?
+NLG: Which course would you like to add to your study plan?
+NLG BLEU: 0.012517885283698911, Perplexity: 13.145790100097656
+
+--- Turn 8 ---
+User: I have a new request: Do you have the book Signal Image and Video by David Lewis?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Which library should you check the availability of 'Signal Image and Video' by David Lewis?
+NLG: Which library should you check the availability of 'Signal Image and Video' by David Lewis?
+NLG BLEU: 0.019730657693620934, Perplexity: 240.70716857910156
+
+--- Turn 9 ---
+User: From BUR, please.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "BUR",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': 'BUR', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': "\n\nWhich library should you check the availability of 'Signal Image and Video' by David Lewis?"}, {'role': 'user', 'text': 'From BUR, please.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"For how long would you like to borrow 'Signal Image and Video' by David Lewis, currently available in the BUC?"
+NLG: "For how long would you like to borrow 'Signal Image and Video' by David Lewis, currently available in the BUC?"
+NLG BLEU: 0.0443218362009612, Perplexity: 161.57577514648438
+
+--- Turn 10 ---
+User: I have a new request: Is a room in Law department available tomorrow morning?
+NLU: 
+
+Here is the output:
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "null",
+    "duration": "null",
+    "location": "Law department"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': 'null', 'duration': 'null', 'location': 'Law department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Would you like to reserve a room in the Law department at 16:00 for 4 hours?"
+NLG: Here's a polite and clear response:
+
+"Would you like to reserve a room in the Law department at 16:00 for 4 hours?"
+NLG BLEU: 0.09588047099577042, Perplexity: 52.658748626708984
+
+--- Turn 11 ---
+User: I need it for 3 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "3",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '09:00', 'duration': '3', 'location': 'Law department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': '\n\nHere\'s a polite and clear response:\n\n"Would you like to reserve a room in the Law department at 16:00 for 4 hours?"'}, {'role': 'user', 'text': 'I need it for 3 hours.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is the response:
+
+"I've confirmed your room booking for 09:00 in the Law department for 2 hours. Would you like to make any changes or proceed with the booking?"
+NLG: I've confirmed your room booking for 09:00 in the Law department for 2 hours. Would you like to make any changes or proceed with the booking?
+NLG BLEU: 0.10401577613691954, Perplexity: 23.512041091918945
+
+--- Turn 12 ---
+User: I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+Here is the response:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Which availability option do you prefer for 'Clean Code' by Robert C. Martin?
+NLG: Which availability option do you prefer for 'Clean Code' by Robert C. Martin?
+NLG BLEU: 0.022267157315461233, Perplexity: 29.739994049072266
+
+--- Turn 13 ---
+User: It's available online.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'online', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': "\n\nWhich availability option do you prefer for 'Clean Code' by Robert C. Martin?"}, {'role': 'user', 'text': "It's available online."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"For how long would you like to borrow 'Clean Code' by Robert C. Martin, which is currently available online?"
+NLG: "For how long would you like to borrow 'Clean Code' by Robert C. Martin, which is currently available online?"
+NLG BLEU: 0, Perplexity: 20.866580963134766
+
+--- Turn 14 ---
+User: Thank you for your help, bye!
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "false",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'false', 'Feedback': 'true', 'Farwell': 'true'}, 'history': [{'role': 'user', 'text': 'Thank you for your help, bye!'}]}
+DM: 
+
+{
+  "action": "small_talk"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+You're very welcome! I'm glad I could help.
+NLG: You're very welcome! I'm glad I could help.
+NLG BLEU: 0, Perplexity: 6.123451232910156
+
+--- Turn 15 ---
+User: Thank you so much
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "false",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'false', 'Feedback': 'true', 'Farwell': 'true'}, 'history': [{'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': "\n\nYou're very welcome! I'm glad I could help."}, {'role': 'user', 'text': 'Thank you so much'}]}
+DM: 
+
+{
+    "action": "small_talk"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+You're very welcome! I'm glad I could help.
+NLG: You're very welcome! I'm glad I could help.
+NLG BLEU: 0.06285780729660996, Perplexity: 6.123451232910156
+
+--- Turn 16 ---
+User: I have a new request: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Operating Systems",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Who is the professor teaching the Operating Systems course?
+NLG: Who is the professor teaching the Operating Systems course?
+NLG BLEU: 0.3155984539112945, Perplexity: 65.2392578125
+
+--- Turn 17 ---
+User: Passerini teaches it.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor teaching the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "credits"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+How many credits should I add for Operating Systems with professor Passerini?
+NLG: How many credits should I add for Operating Systems with professor Passerini?
+NLG BLEU: 0.10584277604455784, Perplexity: 242.8939208984375
+
+--- Turn 18 ---
+User: It’s a 12-credit course.
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Operating Systems",
+    "course_professor": "Passerini",
+    "credits": "12"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': '12'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor teaching the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': '\n\nHow many credits should I add for Operating Systems with professor Passerini?'}, {'role': 'user', 'text': 'It’s a 12-credit course.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is the NLG response:
+
+"I've added Operating Systems with professor Passerini for 12 credits to your study plan. Would you like to review your current plan?"
+NLG: I've added Operating Systems with professor Passerini for 12 credits to your study plan. Would you like to review your current plan?
+NLG BLEU: 0.03230007946542409, Perplexity: 47.4840202331543
+
+--- Turn 19 ---
+User: I have a new request: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': 'null', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"A 3-hour slot is available at 10:00 in the Art department. Would you like to book a room for that duration?"
+NLG: "A 3-hour slot is available at 10:00 in the Art department. Would you like to book a room for that duration?"
+NLG BLEU: 0.08168000757280332, Perplexity: 23.9130802154541
+
+--- Turn 20 ---
+User: Just for one hour.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "1",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': '1', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\n"A 3-hour slot is available at 10:00 in the Art department. Would you like to book a room for that duration?"'}, {'role': 'user', 'text': 'Just for one hour.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "time"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"Would you prefer a 1-hour slot at 10:00 in the Politics department or at 10:00 in the Art department for 3 hours?"
+NLG: "Would you prefer a 1-hour slot at 10:00 in the Politics department or at 10:00 in the Art department for 3 hours?"
+NLG BLEU: 0.03415317583358608, Perplexity: 30.42702293395996
+
+--- Turn 21 ---
+User: I have a new request: Do you have any books by Andrew Ng?
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "null",
+    "book_authors": "Andrew Ng",
+    "availability": "null",
+    "duration": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'null', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"Sorry, I couldn't find any results for your request regarding 'borrow_book'. Could you please rephrase or provide more details about the book by Andrew Ng you're looking for?"
+NLG: "Sorry, I couldn't find any results for your request regarding 'borrow_book'. Could you please rephrase or provide more details about the book by Andrew Ng you're looking for?"
+NLG BLEU: 0.0925159978069645, Perplexity: 20.31230926513672
+
+--- Turn 22 ---
+User: Machine Learning Yearning.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "Andrew Ng",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Machine Learning Yearning', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': '\n\n"Sorry, I couldn\'t find any results for your request regarding \'borrow_book\'. Could you please rephrase or provide more details about the book by Andrew Ng you\'re looking for?"'}, {'role': 'user', 'text': 'Machine Learning Yearning.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize for the inconvenience. It seems like I couldn't find any information about the book "Machine Learning Yearning" by Andrew Ng. Could you please rephrase or provide more details about the book you're looking for?
+NLG: I apologize for the inconvenience. It seems like I couldn't find any information about the book "Machine Learning Yearning" by Andrew Ng. Could you please rephrase or provide more details about the book you're looking for?
+NLG BLEU: 0.007986728673290205, Perplexity: 5.216773986816406
+
+--- Turn 23 ---
+User: Online.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "Andrew Ng",
+        "availability": "online",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Machine Learning Yearning', 'book_authors': 'Andrew Ng', 'availability': 'online', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': '\n\n"Sorry, I couldn\'t find any results for your request regarding \'borrow_book\'. Could you please rephrase or provide more details about the book by Andrew Ng you\'re looking for?"'}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': '\n\nI apologize for the inconvenience. It seems like I couldn\'t find any information about the book "Machine Learning Yearning" by Andrew Ng. Could you please rephrase or provide more details about the book you\'re looking for?'}, {'role': 'user', 'text': 'Online.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Which duration would you like to borrow "Machine Learning Yearning" by Andrew Ng for?
+NLG: Which duration would you like to borrow "Machine Learning Yearning" by Andrew Ng for?
+NLG BLEU: 0.020912708837155788, Perplexity: 42.231353759765625
+
+--- Turn 24 ---
+User: I have a new request: I want to add Quantum Computing to my study plan.
+NLU: 
+
+Here is the extracted intent and slots:
+
+* Intent: "study_plan"
+* Slots:
+	+ course_name: "Quantum Computing"
+	+ course_professor: "null"
+	+ credits: "null"
+
+Note that the intent is changed from "borrow_book" to "study_plan" because the user's request is to add a course to their study plan, not to borrow a book. The slots are updated accordingly to capture the new information.
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+"action": "out_of_domain_response"
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a university assistant — I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG: Sorry, it appears your request is not in my competence. I'm a university assistant — I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0, Perplexity: 28.94028663635254
+
+--- Turn 25 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+"intent": "study_plan",
+"slots": {
+    "course_name": "null",
+    "course_professor": "Casonato",
+    "credits": "null"
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a university assistant, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG: Sorry, it appears your request is not in my competence. I'm a university assistant, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.0092829373058755, Perplexity: 22.558700561523438
+
+--- Turn 26 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "null",
+        "course_professor": "null",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'null', 'course_professor': 'null', 'credits': '6'}, 'history': [{'role': 'user', 'text': "It's worth 6 credits."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Which course in Artificial and Biologica Systems with professor Hasson are you interested in?
+NLG: Which course in Artificial and Biologica Systems with professor Hasson are you interested in?
+NLG BLEU: 0.01758542189440898, Perplexity: 227.8157958984375
+
+--- Turn 27 ---
+User: Can I book a room at 3 PM?
+NLU: 
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "15:00",
+    "duration": "null",
+    "location": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it for that duration?"
+NLG: "A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it for that duration?"
+NLG BLEU: 0.01550550784373247, Perplexity: 26.233434677124023
+
+--- Turn 28 ---
+User: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Fundamentals of AI",
+    "course_professor": "null",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'I want to add the course Fundamentals of AI to my study plan'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "course_professor"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize, but it seems like there's a mismatch between the user's request and the available information. The system couldn't find any results for the study plan. Could you please rephrase or provide more details about the course you're interested in, like the professor or credits?
+NLG: I apologize, but it seems like there's a mismatch between the user's request and the available information. The system couldn't find any results for the study plan. Could you please rephrase or provide more details about the course you're interested in, like the professor or credits?
+NLG BLEU: 0.01539296531445112, Perplexity: 8.714370727539062
+
+--- Turn 29 ---
+User: Do you have the book of Signal Image and video by David Lewis?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image, and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.5714285714285715
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal, Image, and Video Processing', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"Can you tell me the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG: "Can you tell me the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG BLEU: 0.016591439325163958, Perplexity: 61.35416030883789
+
+--- Turn 30 ---
+User: The professor is Sebastiani
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image, and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal, Image, and Video Processing', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': '\n\n"Can you tell me the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'The professor is Sebastiani'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG: Here's a polite and clear response:
+
+"Which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG BLEU: 0.012042033681462784, Perplexity: 68.07280731201172
+
+--- Turn 31 ---
+User: 12 credits.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image, and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal, Image, and Video Processing', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': '\n\n"Can you tell me the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': '\n\nHere\'s a polite and clear response:\n\n"Which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': '12 credits.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"In which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG: "In which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG BLEU: 0.019657135266881825, Perplexity: 77.15711212158203
+
+--- Turn 32 ---
+User: For 2 hours.
+NLU: 
+
+Here is the output:
+```
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image, and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "2"
+    }
+}
+```
+NLU Accuracy: 0, Slot F1: 0.28571428571428575
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal, Image, and Video Processing', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': '2'}, 'history': [{'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': '\n\n"Can you tell me the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': '\n\nHere\'s a polite and clear response:\n\n"Which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\n"In which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+"In which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG: "In which library should I check the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG BLEU: 0.0381035469136547, Perplexity: 77.15711212158203
+
+--- Turn 33 ---
+User: Book it in business school
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal, Image, and Video Processing",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "2"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0.28571428571428575
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal, Image, and Video Processing', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': '2'}, 'history': [{'role': 'user', 'text': 'Do you have the book of Signal Image and video by David Lewis?'}, {'role': 'system', 'text': '\n\n"Can you tell me the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'The professor is Sebastiani'}, {'role': 'system', 'text': '\n\nHere\'s a polite and clear response:\n\n"Which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': '12 credits.'}, {'role': 'system', 'text': '\n\n"In which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"In which library should I check the availability of \'Signal, Image, and Video Processing\' by David Lewis?"'}, {'role': 'user', 'text': 'Book it in business school'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"Could you please tell me the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG: "Could you please tell me the availability of 'Signal, Image, and Video Processing' by David Lewis?"
+NLG BLEU: 0, Perplexity: 46.12979507446289
+
+--- Turn 34 ---
+User: There are available Data Science courses?
+NLU: 
+
+The intent is "borrow_book".
+
+The slots are:
+- book_name: Signal, Image, and Video Processing
+- book_authors: David Lewis
+- availability: null
+- duration: 2
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+{
+    "action": "out_of_domain_response"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a university assistant — I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG: Sorry, it appears your request is not in my competence. I'm a university assistant — I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.01079601554535167, Perplexity: 28.94028663635254
+
+--- Turn 35 ---
+User: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "null",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '09:00', 'duration': 'null', 'location': 'Law department'}, 'history': [{'role': 'user', 'text': 'Is a room in Law department available tomorrow morning?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+"A 2-hour slot is available at 09:00 in the computer science department. Would you like to book it?"
+NLG: "A 2-hour slot is available at 09:00 in the computer science department. Would you like to book it?"
+NLG BLEU: 0.03614235940193449, Perplexity: 19.8504695892334
+
+--- Turn 36 ---
+User: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+I'm happy to help you with that!
+
+Since the input is a bit unusual, I'll assume it's a mistake and provide an answer as if it were a "borrow_book" intent instead of "room_available".
+
+Here's the output:
+```
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "Clean Code",
+    "book_authors": "Robert C. Martin",
+    "availability": "null",
+    "duration": "null"
+  }
+}
+```
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Is Clean Code by Robert C. Martin available online for 2 hours?"
+NLG: Here's a polite and clear response:
+
+"Is Clean Code by Robert C. Martin available online for 2 hours?"
+NLG BLEU: 0, Perplexity: 86.44171142578125
+
+--- Turn 37 ---
+User: It's available online
+NLU: 
+
+Here is the JSON object:
+```
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online",
+        "duration": "null"
+    }
+}
+```
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'online', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': '\n\nHere\'s a polite and clear response:\n\n"Is Clean Code by Robert C. Martin available online for 2 hours?"'}, {'role': 'user', 'text': "It's available online"}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+For how long would you like to borrow the book "Clean Code" by Robert C. Martin, which is currently available online?
+NLG: For how long would you like to borrow the book "Clean Code" by Robert C. Martin, which is currently available online?
+NLG BLEU: 0.012518377344512808, Perplexity: 14.1266508102417
+
+--- Turn 38 ---
+User: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Who is the professor for the Operating Systems course?
+NLG: Who is the professor for the Operating Systems course?
+NLG BLEU: 0.3155984539112945, Perplexity: 61.57367706298828
+
+--- Turn 39 ---
+User: Passerini teaches it.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor for the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "credits"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+How many credits should I add for the Operating Systems course with professor Passerini?
+NLG: How many credits should I add for the Operating Systems course with professor Passerini?
+NLG BLEU: 0.09682184923566334, Perplexity: 120.53553009033203
+
+--- Turn 40 ---
+User: It’s a 12-credit course.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "Passerini",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': '12'}, 'history': [{'role': 'user', 'text': "I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor for the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': '\n\nHow many credits should I add for the Operating Systems course with professor Passerini?'}, {'role': 'user', 'text': 'It’s a 12-credit course.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+"Alright, I've added Operating Systems with professor Passerini for 12 credits to your study plan. Would you like to review your current plan?"
+NLG: "Alright, I've added Operating Systems with professor Passerini for 12 credits to your study plan. Would you like to review your current plan?"
+NLG BLEU: 0.031014197565680503, Perplexity: 59.32340621948242
+
+--- Turn 41 ---
+User: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': 'null', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is a polite and clear response:
+
+"A 3-hour slot is available at 10:00 in the Art department. Would you like to book it?"
+NLG: A 3-hour slot is available at 10:00 in the Art department. Would you like to book it?
+NLG BLEU: 0.09720551292058478, Perplexity: 14.667803764343262
+
+--- Turn 42 ---
+User: Just for one hour.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "1",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': '1', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\nHere is a polite and clear response:\n\n"A 3-hour slot is available at 10:00 in the Art department. Would you like to book it?"'}, {'role': 'user', 'text': 'Just for one hour.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is a polite and clear response:
+
+"Great, I've booked a room in the Art department at 10:00 for 3 hours. However, it seems there's a mismatch with your requested location and time. You originally asked for the Politics department and a 1-hour slot. Would you like to confirm this booking or make some changes?"
+NLG: Great, I've booked a room in the Art department at 10:00 for 3 hours. However, it seems there's a mismatch with your requested location and time. You originally asked for the Politics department and a 1-hour slot. Would you like to confirm this booking or make some changes?
+NLG BLEU: 0.02094755375939196, Perplexity: 16.98456382751465
+
+--- Turn 43 ---
+User: Do you have any books by Andrew Ng?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'null', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do you have any books by Andrew Ng?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "book_name"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize, but it seems like I couldn't find any relevant information for your request regarding 'borrow_book'. Could you please rephrase or provide more details so I can better assist you?
+NLG: I apologize, but it seems like I couldn't find any relevant information for your request regarding 'borrow_book'. Could you please rephrase or provide more details so I can better assist you?
+NLG BLEU: 0.009048295247234425, Perplexity: 8.564062118530273
+
+--- Turn 44 ---
+User: I want to check room availability at 4PM.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "16:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '16:00', 'duration': 'null', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I want to check room availability at 4PM.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"A 4-hour slot is available at 16:00. How long would you like to book the room in the Law department?"
+NLG: "A 4-hour slot is available at 16:00. How long would you like to book the room in the Law department?"
+NLG BLEU: 0.03727007317885059, Perplexity: 41.25248336791992
+
+--- Turn 45 ---
+User: Can I add Quantum Computing to my study plan?
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Quantum Computing', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "course_professor"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize for not being able to find the relevant information. It seems that I'm unable to provide a specific course professor for Quantum Computing in this case. Could you please rephrase your request or provide more details so I can better assist you with your study plan?
+NLG: I apologize for not being able to find the relevant information. It seems that I'm unable to provide a specific course professor for Quantum Computing in this case. Could you please rephrase your request or provide more details so I can better assist you with your study plan?
+NLG BLEU: 0.006277466950757328, Perplexity: 10.67944622039795
+
+--- Turn 46 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "Casonato",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Quantum Computing', 'course_professor': 'Casonato', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nI apologize for not being able to find the relevant information. It seems that I'm unable to provide a specific course professor for Quantum Computing in this case. Could you please rephrase your request or provide more details so I can better assist you with your study plan?"}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "credits"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I'm not sure you're looking for "Quantum Computing" with professor Casonato, but I found a course with that name and professor in our database. It's actually "Law and AI" with 6 credits. Can you confirm if that's the correct course?
+NLG: I'm not sure you're looking for "Quantum Computing" with professor Casonato, but I found a course with that name and professor in our database. It's actually "Law and AI" with 6 credits. Can you confirm if that's the correct course?
+NLG BLEU: 0.00869717822873302, Perplexity: 20.52996826171875
+
+--- Turn 47 ---
+User: It's worth 6 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "Casonato",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Quantum Computing', 'course_professor': 'Casonato', 'credits': '6'}, 'history': [{'role': 'user', 'text': 'Can I add Quantum Computing to my study plan?'}, {'role': 'system', 'text': "\n\nI apologize for not being able to find the relevant information. It seems that I'm unable to provide a specific course professor for Quantum Computing in this case. Could you please rephrase your request or provide more details so I can better assist you with your study plan?"}, {'role': 'user', 'text': 'Professor Casonato is teaching it.'}, {'role': 'system', 'text': '\n\nI\'m not sure you\'re looking for "Quantum Computing" with professor Casonato, but I found a course with that name and professor in our database. It\'s actually "Law and AI" with 6 credits. Can you confirm if that\'s the correct course?'}, {'role': 'user', 'text': "It's worth 6 credits."}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+"Alright, I've added Quantum Computing with professor Casonato for 6 credits to your study plan. However, it seems that the course name and professor in the database are actually for 'Law and AI'. Would you like to correct this or proceed with the plan?"
+NLG: "Alright, I've added Quantum Computing with professor Casonato for 6 credits to your study plan. However, it seems that the course name and professor in the database are actually for 'Law and AI'. Would you like to correct this or proceed with the plan?"
+NLG BLEU: 0.0408608562888127, Perplexity: 40.641929626464844
+
+--- Turn 48 ---
+User: I need a room in the computer science department around 11.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "null",
+        "location": "computer science department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '11:00', 'duration': 'null', 'location': 'computer science department'}, 'history': [{'role': 'user', 'text': 'I need a room in the computer science department around 11.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I'm happy to help you with that. However, I noticed that the DM action is "request_info" and the slot is "duration". This means I need to ask the user for the duration of the room availability.
+
+Here's a polite and clear response:
+
+"Can you please specify how long you need the room in the Art department at 11:00?"
+NLG: I'm happy to help you with that. However, I noticed that the DM action is "request_info" and the slot is "duration". This means I need to ask the user for the duration of the room availability.
+
+Here's a polite and clear response:
+
+"Can you please specify how long you need the room in the Art department at 11:00?"
+NLG BLEU: 0.08931622519425847, Perplexity: 19.844568252563477
+
+--- Turn 49 ---
+User: Just one hour will do.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "11:00",
+        "duration": "1",
+        "location": "computer science department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '11:00', 'duration': '1', 'location': 'computer science department'}, 'history': [{'role': 'user', 'text': 'I need a room in the computer science department around 11.'}, {'role': 'system', 'text': '\n\nI\'m happy to help you with that. However, I noticed that the DM action is "request_info" and the slot is "duration". This means I need to ask the user for the duration of the room availability.\n\nHere\'s a polite and clear response:\n\n"Can you please specify how long you need the room in the Art department at 11:00?"'}, {'role': 'user', 'text': 'Just one hour will do.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is the polite and clear response:
+
+"I've reserved a room for you at 11:00 in the Art department for 3 hours. Would you like to confirm this booking or make any changes?"
+NLG: I've reserved a room for you at 11:00 in the Art department for 3 hours. Would you like to confirm this booking or make any changes?
+NLG BLEU: 0.027734884684514755, Perplexity: 16.45041847229004
+
+--- Turn 50 ---
+User: Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "AI and Innovation",
+    "book_authors": "Elizabeth Reyes",
+    "availability": "BUM",
+    "duration": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'AI and Innovation', 'book_authors': 'Elizabeth Reyes', 'availability': 'BUM', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Can I borrow AI and Innovation by Elizabeth Reyes from the BUM library?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+"Could you please specify how long you'd like to borrow 'AI and Innovation' by Elizabeth Reyes, which is currently available online?"
+NLG: "Could you please specify how long you'd like to borrow 'AI and Innovation' by Elizabeth Reyes, which is currently available online?"
+NLG BLEU: 0.016475111107446542, Perplexity: 75.35877990722656
+
+--- Turn 51 ---
+User: I'm interested in the course Advanced Computer Vision.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Advanced Computer Vision",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Advanced Computer Vision', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Which professor would you like to learn from for your Advanced Computer Vision course?
+NLG: Which professor would you like to learn from for your Advanced Computer Vision course?
+NLG BLEU: 0.049070511103326775, Perplexity: 26.226207733154297
+
+--- Turn 52 ---
+User: It’s Conci.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Advanced Computer Vision",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Advanced Computer Vision', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': '\n\nWhich professor would you like to learn from for your Advanced Computer Vision course?'}, {'role': 'user', 'text': 'It’s Conci.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "course_professor"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Which professor is teaching Advanced Computer Vision?
+NLG: Which professor is teaching Advanced Computer Vision?
+NLG BLEU: 0, Perplexity: 147.21530151367188
+
+--- Turn 53 ---
+User: Just 6 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Advanced Computer Vision",
+        "course_professor": "Conci",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Advanced Computer Vision', 'course_professor': 'Conci', 'credits': '6'}, 'history': [{'role': 'user', 'text': "I'm interested in the course Advanced Computer Vision."}, {'role': 'system', 'text': '\n\nWhich professor would you like to learn from for your Advanced Computer Vision course?'}, {'role': 'user', 'text': 'It’s Conci.'}, {'role': 'system', 'text': '\n\nWhich professor is teaching Advanced Computer Vision?'}, {'role': 'user', 'text': 'Just 6 credits.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"I've added Advanced Computer Vision with professor Conci for 6 credits to your study plan. Is there anything else you'd like to review or add?"
+NLG: Here's a polite and clear response:
+
+"I've added Advanced Computer Vision with professor Conci for 6 credits to your study plan. Is there anything else you'd like to review or add?"
+NLG BLEU: 0.059194432966682725, Perplexity: 54.320343017578125
+
+--- Turn 54 ---
+User: I want to borrow a book for my AI class.
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "null",
+    "book_authors": "null",
+    "availability": "null",
+    "duration": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'null', 'book_authors': 'null', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I want to borrow a book for my AI class.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "book_name"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize, but it seems like you're trying to borrow a book, but I couldn't find any results. Could you please rephrase or provide more details about the book you're looking for?
+NLG: I apologize, but it seems like you're trying to borrow a book, but I couldn't find any results. Could you please rephrase or provide more details about the book you're looking for?
+NLG BLEU: 0.04685289671850757, Perplexity: 4.601986408233643
+
+--- Turn 55 ---
+User: I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "Giorgini",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Quantum Computing', 'course_professor': 'Giorgini', 'credits': '6'}, 'history': [{'role': 'user', 'text': 'I want to add Quantum Computing taught by Giorgini to my study plan, it’s a 6-credit course and I plan to take it next semester.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Alright, I've added Quantum Computing with professor Giorgini for 6 credits to your study plan. However, it seems that the course name and professor don't match the ones in our database. Would you like to review your current plan and make any changes?"
+NLG: Here's a polite and clear response:
+
+"Alright, I've added Quantum Computing with professor Giorgini for 6 credits to your study plan. However, it seems that the course name and professor don't match the ones in our database. Would you like to review your current plan and make any changes?"
+NLG BLEU: 0.06134227411504095, Perplexity: 24.829940795898438
+
+--- Turn 56 ---
+User: I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": "1",
+        "location": "engineering department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '14:00', 'duration': '1', 'location': 'engineering department'}, 'history': [{'role': 'user', 'text': 'I’d like to book a room in the engineering department at 2 PM for a small study group of 3 people, just for 1 hour.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"Alright, I've reserved a room at 14:00 for 2 hours in the Law department. Would you like to confirm or make any changes?"
+NLG: "Alright, I've reserved a room at 14:00 for 2 hours in the Law department. Would you like to confirm or make any changes?"
+NLG BLEU: 0.03279352126461887, Perplexity: 21.739276885986328
+
+--- Turn 57 ---
+User: I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "Deep Learning",
+    "book_authors": "Ricci",
+    "availability": "BUC",
+    "duration": "2"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Deep Learning', 'book_authors': 'Ricci', 'availability': 'BUC', 'duration': '2'}, 'history': [{'role': 'user', 'text': 'I want to borrow the book Deep Learning by Ricci from the BUC library, preferably for 2 weeks, for my AI project.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I apologize for the confusion. It seems that there's an issue with your request. I'm a university assistant, and I'd like to help you with your query. However, I'm having trouble understanding your request. Could you please clarify the duration for borrowing the book "Deep Learning" by Ricci from the BUC?
+NLG: I apologize for the confusion. It seems that there's an issue with your request. I'm a university assistant, and I'd like to help you with your query. However, I'm having trouble understanding your request. Could you please clarify the duration for borrowing the book "Deep Learning" by Ricci from the BUC?
+NLG BLEU: 0.02691080471584901, Perplexity: 13.849514961242676
+
+--- Turn 58 ---
+User: I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Human Computer Interactions",
+        "course_professor": "Varni",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Human Computer Interactions', 'course_professor': 'Varni', 'credits': '6'}, 'history': [{'role': 'user', 'text': "I'm looking for the Human Computer Interactions course taught by Varni, it’s worth 6 credits, and I want to prepare early."}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is a polite and clear response:
+
+"I've added Human Computer Interactions with professor Varni for 6 credits to your study plan. Is there anything else you'd like to review or add?"
+NLG: I've added Human Computer Interactions with professor Varni for 6 credits to your study plan. Is there anything else you'd like to review or add?
+NLG BLEU: 0.10845182904139573, Perplexity: 39.084842681884766
+
+--- Turn 59 ---
+User: Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?
+NLU: 
+
+{
+  "intent": "room_available",
+  "slots": {
+    "time": "10:00",
+    "duration": "1",
+    "location": "law department"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': '1', 'location': 'law department'}, 'history': [{'role': 'user', 'text': 'Can I reserve a room tomorrow from 10 AM to 11 AM in the law department for a presentation I’m organizing with my class group?'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"I've found a room available at 10:00, but it's in the Art department, not the Law department. Would you like me to book it for 3 hours?"
+NLG: Here's a polite and clear response:
+
+"I've found a room available at 10:00, but it's in the Art department, not the Law department. Would you like me to book it for 3 hours?"
+NLG BLEU: 0.02233767758174652, Perplexity: 19.58803367614746
+
+--- Turn 60 ---
+User: I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Programming 2",
+        "course_professor": "Vella",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Programming 2', 'course_professor': 'Vella', 'credits': '6'}, 'history': [{'role': 'user', 'text': 'I’d like to add Programming 2, taught by Vella, it’s a 6-credit course, and I already completed Programming 1.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is the response:
+
+"I've added Programming 2 with professor Vella for 6 credits to your study plan. Would you like to review your current plan?"
+NLG: I've added Programming 2 with professor Vella for 6 credits to your study plan. Would you like to review your current plan?
+NLG BLEU: 0.0996476029678611, Perplexity: 42.58517837524414
+
+--- Turn 61 ---
+User: I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Natural Language Processing",
+        "book_authors": "Nathan Hunt",
+        "availability": "online",
+        "duration": "1"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.5714285714285715
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Natural Language Processing', 'book_authors': 'Nathan Hunt', 'availability': 'online', 'duration': '1'}, 'history': [{'role': 'user', 'text': "I'm interested in borrowing the book Natural Language Processing by Nathan Hunt, I think it's available online, and I only need it for a week."}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is a polite and clear response:
+
+"I've found that you're interested in borrowing 'Natural Language Processing' by Nathan Hunt. It's available online and for 2 hours. Is this what you're looking for?"
+NLG: I've found that you're interested in borrowing 'Natural Language Processing' by Nathan Hunt. It's available online and for 2 hours. Is this what you're looking for?
+NLG BLEU: 0.030693695425325834, Perplexity: 33.70709228515625
+
+--- Turn 62 ---
+User: I need to book a space in the business school at 9 AM, just for one hour, to meet a visiting professor.
+NLU: 
+
+The intent is not "borrow_book", but "room_available". The slots are:
+
+* time: 09:00
+* duration: 1
+* location: business school
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+Sorry, it appears your request is not in my competence. I'm a university assistant, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG: Sorry, it appears your request is not in my competence. I'm a university assistant, I can help you with your study plan, or to borrow a book from the library, or to have information about available rooms.
+NLG BLEU: 0.0092829373058755, Perplexity: 22.558700561523438
+
+--- Turn 63 ---
+User: I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Law and AI",
+        "course_professor": "Casonato",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Law and AI', 'course_professor': 'Casonato', 'credits': '6'}, 'history': [{'role': 'user', 'text': "I want to register for Law and AI, with professor Casonato, it's 6 credits, and I need it for my minor requirement."}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Alright, I've added Law and AI with professor Casonato for 6 credits to your study plan. Would you like to review your current plan?"
+NLG: Here's a polite and clear response:
+
+"Alright, I've added Law and AI with professor Casonato for 6 credits to your study plan. Would you like to review your current plan?"
+NLG BLEU: 0.16436148154531297, Perplexity: 63.932315826416016
+
+--- Turn 64 ---
+User: I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Computer Vision",
+        "book_authors": "David Lewis",
+        "availability": "BUR",
+        "duration": "1"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Computer Vision', 'book_authors': 'David Lewis', 'availability': 'BUR', 'duration': '1'}, 'history': [{'role': 'user', 'text': 'I’d like to borrow the Computer Vision book by David Lewis from the BUR library. I’ll return it early if I finish it in under two weeks.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"I've reserved 'Computer Vision' by David Lewis for you with a 3-hour availability. Is that correct?"
+NLG: Here's a polite and clear response:
+
+"I've reserved 'Computer Vision' by David Lewis for you with a 3-hour availability. Is that correct?"
+NLG BLEU: 0.061262165774632255, Perplexity: 57.16260528564453
+
+--- Turn 65 ---
+User: I already asked for a room at 2 PM! Why is it not booked yet?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '14:00', 'duration': '2', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "location"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+I'm having trouble understanding your request. Could you please clarify the location where you would like to book a room?
+NLG: I'm having trouble understanding your request. Could you please clarify the location where you would like to book a room?
+NLG BLEU: 0.01715966518643024, Perplexity: 8.477831840515137
+
+--- Turn 66 ---
+User: uhhh I need like a small quiet space for... 90 mins maybe?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": "1.5",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '14:00', 'duration': '1.5', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nI'm having trouble understanding your request. Could you please clarify the location where you would like to book a room?"}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "location"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+I'm having trouble understanding your request. Could you please clarify the location where you would like to have the room available at 14:00 for 1.5 hours?
+NLG: I'm having trouble understanding your request. Could you please clarify the location where you would like to have the room available at 14:00 for 1.5 hours?
+NLG BLEU: 0.029326070060243712, Perplexity: 10.692911148071289
+
+--- Turn 67 ---
+User: Whatever’s free in the humanities block pls
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "14:00",
+        "duration": "1.5",
+        "location": "humanities block"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '14:00', 'duration': '1.5', 'location': 'humanities block'}, 'history': [{'role': 'user', 'text': 'I already asked for a room at 2 PM! Why is it not booked yet?'}, {'role': 'system', 'text': "\n\nI'm having trouble understanding your request. Could you please clarify the location where you would like to book a room?"}, {'role': 'user', 'text': 'uhhh I need like a small quiet space for... 90 mins maybe?'}, {'role': 'system', 'text': "\n\nI'm having trouble understanding your request. Could you please clarify the location where you would like to have the room available at 14:00 for 1.5 hours?"}, {'role': 'user', 'text': 'Whatever’s free in the humanities block pls'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"I've confirmed a room for you at 14:00 for 2 hours in the Law department. However, you originally requested a room in the Humanities block for 1.5 hours. Would you like me to adjust the booking or keep the current one?"
+NLG: Here's a polite and clear response:
+
+"I've confirmed a room for you at 14:00 for 2 hours in the Law department. However, you originally requested a room in the Humanities block for 1.5 hours. Would you like me to adjust the booking or keep the current one?"
+NLG BLEU: 0.038330275013908684, Perplexity: 14.837183952331543
+
+--- Turn 68 ---
+User: Do u have LLM diaglougs book thing... by Sarah something?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "LLM Dialogues",
+        "book_authors": "Sarah",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.28571428571428575
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'LLM Dialogues', 'book_authors': 'Sarah', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+"Can you please confirm if LLM Dialogues by Sarah Arellano is available at the BUC?"
+NLG: "Can you please confirm if LLM Dialogues by Sarah Arellano is available at the BUC?"
+NLG BLEU: 0.016154096232222144, Perplexity: 104.57901000976562
+
+--- Turn 69 ---
+User: I'm not sure, maybe online?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "LLM Dialogues",
+        "book_authors": "Sarah",
+        "availability": "online",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.28571428571428575
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'LLM Dialogues', 'book_authors': 'Sarah', 'availability': 'online', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'Do u have LLM diaglougs book thing... by Sarah something?'}, {'role': 'system', 'text': '\n\n"Can you please confirm if LLM Dialogues by Sarah Arellano is available at the BUC?"'}, {'role': 'user', 'text': "I'm not sure, maybe online?"}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Here's a polite and clear response:
+
+"Could you please tell me for how many hours you'd like to borrow 'LLM Dialogues' by Sarah?"
+NLG: Here's a polite and clear response:
+
+"Could you please tell me for how many hours you'd like to borrow 'LLM Dialogues' by Sarah?"
+NLG BLEU: 0.011603982212675388, Perplexity: 64.10115051269531
+
+--- Turn 70 ---
+User: Pls add NLP course with Hunt, 6 credits, urgent!!
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "NLP course with Hunt",
+        "course_professor": "Hunt",
+        "credits": "6"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'NLP course with Hunt', 'course_professor': 'Hunt', 'credits': '6'}, 'history': [{'role': 'user', 'text': 'Pls add NLP course with Hunt, 6 credits, urgent!!'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+DM Accuracy: 1.0
+NOISY NLG: 
+
+Here is the response:
+
+"It seems there's a mismatch in your study plan. You mentioned the NLP course with Hunt, but our records show that you're currently enrolled in Artificial and Biologica Systems with professor Hasson. Would you like to confirm the correct course details?"
+NLG: It seems there's a mismatch in your study plan. You mentioned the NLP course with Hunt, but our records show that you're currently enrolled in Artificial and Biologica Systems with professor Hasson. Would you like to confirm the correct course details?
+NLG BLEU: 0.01835398676436478, Perplexity: 29.220144271850586
+
+--- Turn 71 ---
+User: hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "AI book by Elizabeth R.",
+        "book_authors": "Elizabeth R.",
+        "availability": "BUC",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.28571428571428575
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'AI book by Elizabeth R.', 'book_authors': 'Elizabeth R.', 'availability': 'BUC', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.0
+NOISY NLG: 
+
+Which duration would you like to borrow the AI book by Elizabeth R. for, considering it's available in the BUC?
+NLG: Which duration would you like to borrow the AI book by Elizabeth R. for, considering it's available in the BUC?
+NLG BLEU: 0.035247858975832255, Perplexity: 179.4349365234375
+
+--- Turn 72 ---
+User: Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Deep Learning",
+        "book_authors": "Kevin",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Deep Learning', 'book_authors': 'Kevin', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'hey i wanna borrow that ai book by elizbeth R. in BUC... innovation i think'}, {'role': 'system', 'text': "\n\nWhich duration would you like to borrow the AI book by Elizabeth R. for, considering it's available in the BUC?"}, {'role': 'user', 'text': 'Can u tell me if DeepLearnig course is still availabl? i thnk prof Kevin something?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+I'm having trouble understanding your request. Could you clarify the book name for me?
+NLG: I'm having trouble understanding your request. Could you clarify the book name for me?
+NLG BLEU: 0.01758542189440898, Perplexity: 24.15188980102539
+
+--- Turn 73 ---
+User: It should be 6, right?
+NLU: 
+
+The intent is "borrow_book". The slots are:
+
+- book_name: Deep Learning
+- book_authors: Kevin
+- availability: null
+- duration: null
+NLU Accuracy: 0, Slot F1: 0
+DST: {'current_intent': 'unknown', 'current_slots': {}, 'history': []}
+DM: 
+
+I'm happy to help! Since the intent is "unknown", I will output the action "out_of_domain_response". Here is the JSON response:
+
+{
+  "action": "out_of_domain_response"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+I'm sorry, but I didn't understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+NLG: I'm sorry, but I didn't understand your request. This chatbot can handle operations about: Operations on the study plan, Library book catalogue consultation, Room finding in departments. Try asking something like 'Can I borrow a book?'
+NLG BLEU: 0.007986728673290205, Perplexity: 39.13314437866211
+
+--- Turn 74 ---
+User: I need a room 4 my group work tmrw morning politics block
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "null",
+        "location": "politics block"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '09:00', 'duration': 'null', 'location': 'politics block'}, 'history': [{'role': 'user', 'text': 'I need a room 4 my group work tmrw morning politics block'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+"A 2-hour slot is available at 09:00 in the computer science department. Would you like to book it for that duration?"
+NLG: "A 2-hour slot is available at 09:00 in the computer science department. Would you like to book it for that duration?"
+NLG BLEU: 0.031366319015638855, Perplexity: 26.437410354614258
+
+--- Turn 75 ---
+User: Actually, I want it in the engineering department at 15:00
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "engineering department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': 'null', 'location': 'engineering department'}, 'history': [{'role': 'user', 'text': 'I need a room 4 my group work tmrw morning politics block'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 09:00 in the computer science department. Would you like to book it for that duration?"'}, {'role': 'user', 'text': 'Actually, I want it in the engineering department at 15:00'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0.5
+NOISY NLG: 
+
+I'm having trouble understanding your request. Could you please clarify how long you'd like the room in the Engineering department at 15:00 to be booked for?
+NLG: I'm having trouble understanding your request. Could you please clarify how long you'd like the room in the Engineering department at 15:00 to be booked for?
+NLG BLEU: 0.029326070060243712, Perplexity: 16.096336364746094
+
+Dialogue finished.
+
+--- Evaluation Summary ---
+NLU Intent Accuracy: 0.853
+NLU Slot F1-score: 0.732
+DM Action Accuracy: 0.700
+NLG BLEU Score: 0.044
+NLG Perplexity: 48.033

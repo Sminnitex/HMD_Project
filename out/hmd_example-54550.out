@@ -1,0 +1,251 @@
+
+--- Turn 1 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': '15:00', 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 1
+NLG: 
+
+How long would you like your room reservation to be?
+NLG BLEU: 6.8489908526642754e-155, Perplexity: 42.479122161865234
+
+--- Turn 2 ---
+User: For 2 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': '15:00', 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0
+NLG: 
+
+You're looking for a specific time slot, 15:00, and you didn't specify the duration. Can you please let me know how long you'd like to reserve the room for?
+NLG BLEU: 7.850707993042515e-232, Perplexity: 9.522912979125977
+
+--- Turn 3 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "business school"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': '15:00', 'duration': None, 'location': 'business school'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+DM Accuracy: 0
+NLG: 
+
+How long would you like to book the room for? You can choose from 1 hour, 2 hours, or 3 hours.
+NLG BLEU: 1.1200407237786664e-231, Perplexity: 5.555112838745117
+
+--- Turn 4 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 1
+NLG: 
+
+I'm happy to help you with your study plan! However, it seems like you haven't mentioned the professor for your "Fundamentals of AI" course yet. Could you please tell me who the professor is?
+NLG BLEU: 1.3886353336805475e-78, Perplexity: 9.596208572387695
+
+--- Turn 5 ---
+User: The professor is Sebastiani.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_professor": "Sebastiani",
+        "course_name": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_name"
+}
+DM Accuracy: 0
+NLG: 
+
+I'm glad you're interested in creating a study plan for your "Fundamentals of AI" course with Professor Sebastiani. Could you please tell me what book you're using for this course?
+NLG BLEU: 7.784451369270533e-232, Perplexity: 18.115623474121094
+
+--- Turn 6 ---
+User: 12 credits.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "Sebastiani",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': '12', 'book_name': None, 'book_authors': None, 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+DM Accuracy: 0
+NLG: 
+
+"Professor Sebastiani teaches Fundamentals of Artificial Intelligence. Is that the correct professor for your study plan?"
+NLG BLEU: 1.2101798587368883e-231, Perplexity: 93.23114776611328
+
+--- Turn 7 ---
+User: I have a new request: Do you have the book Signal Image and Video by David Lewis?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'borrow_book', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "credits"
+}
+DM Accuracy: 0
+NLG: 
+
+I'd be happy to help you with that. Since you're trying to borrow a book, "Signal Image and Video" by David Lewis, could you please tell me how many credits is this book worth?
+NLG BLEU: 3.391988062425597e-155, Perplexity: 27.542404174804688
+
+--- Turn 8 ---
+User: From BUR, please.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": null
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'borrow_book', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': None, 'time': None, 'duration': None, 'location': None}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "credits"
+}
+DM Accuracy: 0
+NLG: 
+
+Can you please confirm the number of credits required for the book "Signal Image and Video" by David Lewis, which is available at the BUC?
+NLG BLEU: 5.359624986283916e-155, Perplexity: 82.38517761230469
+
+--- Turn 9 ---
+User: I have a new request: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "null",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'course_name': None, 'course_professor': None, 'credits': None, 'book_name': None, 'book_authors': None, 'availability': None, 'time': None, 'duration': None, 'location': 'Law department'}}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+DM Accuracy: 0
+NLG: 
+
+I'd be happy to help you with that. Since the Dialogue Manager is asking for the time, I'll politely ask the user to specify the time they prefer. I'll also provide some helpful suggestions based on the database result, which mentions 16:00 as an available time.
+
+Here's the response:
+
+"Which time would you like to book the room in the Law department? We have a 4-hour slot available at 16:00, but feel free to choose a different time that suits you better."
+NLG BLEU: 0.05499571069676031, Perplexity: 9.774920463562012
+
+--- Turn 10 ---
+User: I need it for 3 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": 3,
+        "location": "Law department"
+    }
+}

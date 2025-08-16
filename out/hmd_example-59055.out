@@ -1,0 +1,679 @@
+
+--- Turn 1 ---
+User: Hi! How are you?
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "false",
+        "Farwell": "false"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'false', 'Farwell': 'false'}, 'history': [{'role': 'user', 'text': 'Hi! How are you?'}]}
+DM: 
+
+{
+    "action": "small_talk"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Hi there! How can I assist you with your study needs today?
+NLG BLEU: 0.12026061194250894, Perplexity: 20.024234771728516
+
+--- Turn 2 ---
+User: I have a new request: Can I book a room at 3 PM?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "null",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': 'null', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it for that duration?"
+NLG BLEU: 0.01550550784373247, Perplexity: 25.485095977783203
+
+--- Turn 3 ---
+User: For 2 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it for that duration?"'}, {'role': 'user', 'text': 'For 2 hours.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "location"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 2-hour slot is available at 15:00. Would you like to book a room in the Politics department?"
+NLG BLEU: 0.016932345201716215, Perplexity: 26.208335876464844
+
+--- Turn 4 ---
+User: Book it in business school.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "15:00",
+        "duration": "2",
+        "location": "Politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '15:00', 'duration': '2', 'location': 'Politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Can I book a room at 3 PM?'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00 in the Politics department. Would you like to book it for that duration?"'}, {'role': 'user', 'text': 'For 2 hours.'}, {'role': 'system', 'text': '\n\n"A 2-hour slot is available at 15:00. Would you like to book a room in the Politics department?"'}, {'role': 'user', 'text': 'Book it in business school.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"Alright, I've reserved a room in the Politics department at 15:00 for 2 hours. Is there anything else I can help you with?"
+NLG BLEU: 0.06197642900462529, Perplexity: 22.25278663635254
+
+--- Turn 5 ---
+User: I have a new request: I want to add the course Fundamentals of AI to my study plan
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "course_professor"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+I apologize for the confusion. It seems like I couldn't find any information about your course professor for 'Fundamentals of AI'. Could you please provide more details or rephrase your request?
+NLG BLEU: 0.021999479546612976, Perplexity: 15.387394905090332
+
+--- Turn 6 ---
+User: The professor is Sebastiani.
+NLU: 
+
+Here is the response:
+
+{
+  "intent": "study_plan",
+  "slots": {
+    "course_name": "Fundamentals of AI",
+    "course_professor": "Sebastiani",
+    "credits": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nI apologize for the confusion. It seems like I couldn't find any information about your course professor for 'Fundamentals of AI'. Could you please provide more details or rephrase your request?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "credits"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+How many credits should I add for Fundamentals of AI with professor Sebastiani?
+NLG BLEU: 0.09731464224859211, Perplexity: 278.6050109863281
+
+--- Turn 7 ---
+User: 12 credits.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Fundamentals of AI",
+        "course_professor": "Sebastiani",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Fundamentals of AI', 'course_professor': 'Sebastiani', 'credits': '12'}, 'history': [{'role': 'user', 'text': 'I have a new request: I want to add the course Fundamentals of AI to my study plan'}, {'role': 'system', 'text': "\n\nI apologize for the confusion. It seems like I couldn't find any information about your course professor for 'Fundamentals of AI'. Could you please provide more details or rephrase your request?"}, {'role': 'user', 'text': 'The professor is Sebastiani.'}, {'role': 'system', 'text': '\n\nHow many credits should I add for Fundamentals of AI with professor Sebastiani?'}, {'role': 'user', 'text': '12 credits.'}]}
+DM: 
+
+{
+    "action": "confirmation"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+I've added "Fundamentals of Artificial Intelligence" to your study plan with professor Sebastiani for 12 credits. Would you like to review your current plan?
+NLG BLEU: 0.03926206826371507, Perplexity: 35.96982192993164
+
+--- Turn 8 ---
+User: I have a new request: Do you have the book Signal Image and Video by David Lewis?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"Can you please specify which library in BUC has the book 'Signal Image and Video' by David Lewis?"
+NLG BLEU: 0.03614235940193449, Perplexity: 171.03733825683594
+
+--- Turn 9 ---
+User: From BUR, please.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Signal Image and Video",
+        "book_authors": "David Lewis",
+        "availability": "BUR",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Signal Image and Video', 'book_authors': 'David Lewis', 'availability': 'BUR', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have the book Signal Image and Video by David Lewis?'}, {'role': 'system', 'text': '\n\n"Can you please specify which library in BUC has the book \'Signal Image and Video\' by David Lewis?"'}, {'role': 'user', 'text': 'From BUR, please.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "duration"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"For how long would you like to borrow 'Signal Image and Video' by David Lewis?"
+NLG BLEU: 0.057840878869691144, Perplexity: 211.81138610839844
+
+--- Turn 10 ---
+User: I have a new request: Is a room in Law department available tomorrow morning?
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "null",
+        "duration": "null",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': 'null', 'duration': 'null', 'location': 'Law department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 4-hour slot is available in the Law department. Would you like to book it at 16:00?"
+NLG BLEU: 0.09287430668250117, Perplexity: 36.6967887878418
+
+--- Turn 11 ---
+User: I need it for 3 hours.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "09:00",
+        "duration": "3",
+        "location": "Law department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '09:00', 'duration': '3', 'location': 'Law department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is a room in Law department available tomorrow morning?'}, {'role': 'system', 'text': '\n\n"A 4-hour slot is available in the Law department. Would you like to book it at 16:00?"'}, {'role': 'user', 'text': 'I need it for 3 hours.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Here is the response:
+
+"Alright, I've checked the availability of a room for you. It seems there's a 2-hour slot available at 09:00 in the Computer Science department. Would you like to confirm this or would you like me to look for an alternative?"
+NLG BLEU: 0.01721889885544451, Perplexity: 9.776857376098633
+
+--- Turn 12 ---
+User: I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin.
+NLU: 
+
+{
+  "intent": "borrow_book",
+  "slots": {
+    "book_name": "Clean Code",
+    "book_authors": "Robert C. Martin",
+    "availability": "null",
+    "duration": "null"
+  }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"In which library should I check the availability of 'Clean Code' by Robert C. Martin?"
+NLG BLEU: 0.016591439325163958, Perplexity: 23.20311737060547
+
+--- Turn 13 ---
+User: It's available online.
+NLU: 
+
+Here is the output:
+```
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Clean Code",
+        "book_authors": "Robert C. Martin",
+        "availability": "online",
+        "duration": "null"
+    }
+}
+```
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Clean Code', 'book_authors': 'Robert C. Martin', 'availability': 'online', 'duration': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'd like to borrow 'Clean Code' by Robert C. Martin."}, {'role': 'system', 'text': '\n\n"In which library should I check the availability of \'Clean Code\' by Robert C. Martin?"'}, {'role': 'user', 'text': "It's available online."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+How long would you like to borrow "Clean Code" by Robert C. Martin for?
+NLG BLEU: 0, Perplexity: 18.2154541015625
+
+--- Turn 14 ---
+User: Thank you for your help, bye!
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.6666666666666666
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'true', 'Farwell': 'true'}, 'history': [{'role': 'user', 'text': 'Thank you for your help, bye!'}]}
+DM: 
+
+{
+  "action": "small_talk"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Hello! And thank you — I’m happy to assist.
+NLG BLEU: 0.02573285025273419, Perplexity: 160.54039001464844
+
+--- Turn 15 ---
+User: Thank you so much
+NLU: 
+
+{
+    "intent": "small_talk",
+    "slots": {
+        "Greeting": "true",
+        "Feedback": "true",
+        "Farwell": "true"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.3333333333333333
+DST: {'current_intent': 'small_talk', 'current_slots': {'Greeting': 'true', 'Feedback': 'true', 'Farwell': 'true'}, 'history': [{'role': 'user', 'text': 'Thank you for your help, bye!'}, {'role': 'system', 'text': '\n\nHello! And thank you — I’m happy to assist.'}, {'role': 'user', 'text': 'Thank you so much'}]}
+DM: 
+
+{
+  "action": "small_talk"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"Hello! And thank you — I’m happy to assist."
+NLG BLEU: 0.02573285025273419, Perplexity: 187.95431518554688
+
+--- Turn 16 ---
+User: I have a new request: I'm looking for a study plan for Operating Systems.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Who is the professor for the Operating Systems course?
+NLG BLEU: 0.3155984539112945, Perplexity: 110.71340942382812
+
+--- Turn 17 ---
+User: Passerini teaches it.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "Passerini",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': 'null'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor for the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "credits"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+How many credits should you add for Operating Systems with professor Passerini?
+NLG BLEU: 0.10584277604455784, Perplexity: 290.1593322753906
+
+--- Turn 18 ---
+User: It’s a 12-credit course.
+NLU: 
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Operating Systems",
+        "course_professor": "Passerini",
+        "credits": "12"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Operating Systems', 'course_professor': 'Passerini', 'credits': '12'}, 'history': [{'role': 'user', 'text': "I have a new request: I'm looking for a study plan for Operating Systems."}, {'role': 'system', 'text': '\n\nWho is the professor for the Operating Systems course?'}, {'role': 'user', 'text': 'Passerini teaches it.'}, {'role': 'system', 'text': '\n\nHow many credits should you add for Operating Systems with professor Passerini?'}, {'role': 'user', 'text': 'It’s a 12-credit course.'}]}
+DM: 
+
+{
+  "action": "confirmation"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+I've added Operating Systems with professor Passerini for 12 credits to your study plan. Would you like to review your current plan?
+NLG BLEU: 0.03230007946542409, Perplexity: 56.124725341796875
+
+--- Turn 19 ---
+User: I have a new request: Is there a room free at 10 AM in the politics department?
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "null",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': 'null', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "duration"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 3-hour slot is available at 10:00 in the Art department. Would you like to book that or would you like to explore other options?"
+NLG BLEU: 0.11653907453915101, Perplexity: 15.480672836303711
+
+--- Turn 20 ---
+User: Just for one hour.
+NLU: 
+
+{
+    "intent": "room_available",
+    "slots": {
+        "time": "10:00",
+        "duration": "1",
+        "location": "politics department"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'room_available', 'current_slots': {'time': '10:00', 'duration': '1', 'location': 'politics department'}, 'history': [{'role': 'user', 'text': 'I have a new request: Is there a room free at 10 AM in the politics department?'}, {'role': 'system', 'text': '\n\n"A 3-hour slot is available at 10:00 in the Art department. Would you like to book that or would you like to explore other options?"'}, {'role': 'user', 'text': 'Just for one hour.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "time"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+"A 3-hour slot is available at 10:00 in the Art department. Would you prefer to book that instead?"
+NLG BLEU: 0.03614235940193449, Perplexity: 36.03720474243164
+
+--- Turn 21 ---
+User: I have a new request: Do you have any books by Andrew Ng?
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "null",
+        "book_authors": "Andrew Ng",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'null', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "book_name"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+I apologize, but it seems like you're trying to borrow a book, but I couldn't find any results. Could you please provide more information about the book you're looking for, such as the title or a specific author?
+NLG BLEU: 0.01004682452544607, Perplexity: 5.5093770027160645
+
+--- Turn 22 ---
+User: Machine Learning Yearning.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "Andrew Ng",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.8571428571428571
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Machine Learning Yearning', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nI apologize, but it seems like you're trying to borrow a book, but I couldn't find any results. Could you please provide more information about the book you're looking for, such as the title or a specific author?"}, {'role': 'user', 'text': 'Machine Learning Yearning.'}]}
+DM: 
+
+{
+  "action": "request_info",
+  "slot": "availability"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+I apologize, but it seems like the book you're looking for is not available. The system couldn't find any results for your request. Could you please rephrase or provide more details about the book you're looking for, like the author or a specific library?
+NLG BLEU: 0.008030195177965396, Perplexity: 5.484577655792236
+
+--- Turn 23 ---
+User: Online.
+NLU: 
+
+{
+    "intent": "borrow_book",
+    "slots": {
+        "book_name": "Machine Learning Yearning",
+        "book_authors": "Andrew Ng",
+        "availability": "null",
+        "duration": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 0.5714285714285715
+DST: {'current_intent': 'borrow_book', 'current_slots': {'book_name': 'Machine Learning Yearning', 'book_authors': 'Andrew Ng', 'availability': 'null', 'duration': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: Do you have any books by Andrew Ng?'}, {'role': 'system', 'text': "\n\nI apologize, but it seems like you're trying to borrow a book, but I couldn't find any results. Could you please provide more information about the book you're looking for, such as the title or a specific author?"}, {'role': 'user', 'text': 'Machine Learning Yearning.'}, {'role': 'system', 'text': "\n\nI apologize, but it seems like the book you're looking for is not available. The system couldn't find any results for your request. Could you please rephrase or provide more details about the book you're looking for, like the author or a specific library?"}, {'role': 'user', 'text': 'Online.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "availability"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Sorry, I couldn't find any results for your request regarding 'borrow_book'. Could you please rephrase or provide more details about the availability of "Machine Learning Yearning" by Andrew Ng?
+NLG BLEU: 0.011375557007661507, Perplexity: 19.344566345214844
+
+--- Turn 24 ---
+User: I have a new request: I want to add Quantum Computing to my study plan.
+NLU: 
+
+Here is the output:
+
+{
+    "intent": "study_plan",
+    "slots": {
+        "course_name": "Quantum Computing",
+        "course_professor": "null",
+        "credits": "null"
+    }
+}
+NLU Accuracy: 1, Slot F1: 1.0
+DST: {'current_intent': 'study_plan', 'current_slots': {'course_name': 'Quantum Computing', 'course_professor': 'null', 'credits': 'null'}, 'history': [{'role': 'user', 'text': 'I have a new request: I want to add Quantum Computing to my study plan.'}]}
+DM: 
+
+{
+    "action": "request_info",
+    "slot": "course_professor"
+}
+Error decoding JSON: the JSON object must be str, bytes or bytearray, not dict
+DM Accuracy: 0
+NLG: 
+
+Sorry, I didn't find any information about the professor for the Quantum Computing course. Could you please provide more details or rephrase your request?
+NLG BLEU: 0.011199617145528714, Perplexity: 15.640495300292969
+
+--- Turn 25 ---
+User: Professor Casonato is teaching it.
+NLU: 
+
+Here is the extracted slot values:
+
+* intent: study_plan
+* slots:
+	+ course_name: Quantum Computing
+	+ course_professor: Professor Casonato
+	+ credits: null
